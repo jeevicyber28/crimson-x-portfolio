@@ -9,21 +9,40 @@
   const preloader = document.getElementById('preloader');
   const counterEl = document.getElementById('preloaderCounter');
   const skipBtn = document.getElementById('preloaderSkip');
+  const heroPanelEl = document.getElementById('heroPanel');
   let progress = 0;
+  let triggerHero3DEntry = () => {};
+
+  if (heroPanelEl && (!window.location.hash || window.location.hash === '#home')) {
+    heroPanelEl.classList.add('pre-entry');
+  }
+
+  function revealHero3D() {
+    if (heroPanelEl) {
+      heroPanelEl.classList.remove('pre-entry');
+      heroPanelEl.classList.add('entered');
+    }
+    triggerHero3DEntry();
+  }
 
   function dismissPreloader(instant = false) {
-    if (!preloader) return;
+    if (!preloader) {
+      revealHero3D();
+      return;
+    }
     if (instant) {
       preloader.style.display = 'none';
       preloader.classList.add('done');
+      revealHero3D();
       return;
     }
     if (preloader.classList.contains('glitching') || preloader.classList.contains('done')) return;
     preloader.classList.add('glitching');
     setTimeout(() => {
       preloader.classList.add('done');
+      revealHero3D();
       setTimeout(() => { preloader.style.display = 'none'; }, 420);
-    }, 380);
+    }, 360);
   }
 
   if (window.location.hash && window.location.hash !== '#home') {
@@ -162,6 +181,187 @@
       animate3D();
     } catch (err) {
       console.warn('WebGL fallback:', err);
+    }
+  }
+
+  // ------------------------------------------------------------------------
+  // 2B. HERO CENTER 3D CYBER CORE, GYROSCOPE & SHATTERED CRYSTAL SHARDS
+  // ------------------------------------------------------------------------
+  const hero3dCanvas = document.getElementById('hero3dCanvas');
+  if (hero3dCanvas && heroPanelEl && typeof THREE !== 'undefined') {
+    try {
+      const hScene = new THREE.Scene();
+      const hw = heroPanelEl.clientWidth || 1200;
+      const hh = heroPanelEl.clientHeight || 520;
+      const hCam = new THREE.PerspectiveCamera(45, hw / hh, 0.1, 100);
+      hCam.position.set(0, 0, 14);
+
+      const hRenderer = new THREE.WebGLRenderer({ canvas: hero3dCanvas, alpha: true, antialias: true });
+      hRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      hRenderer.setSize(hw, hh);
+
+      // Cinematic Crimson + Rim Lighting for 3D Core
+      hScene.add(new THREE.AmbientLight(0x2a0508, 1.4));
+      const pLight1 = new THREE.PointLight(0xff2a3c, 5.5, 35);
+      pLight1.position.set(4, 3, 7);
+      hScene.add(pLight1);
+
+      const pLight2 = new THREE.PointLight(0xff6b7a, 3.2, 28);
+      pLight2.position.set(-5, -3, 5);
+      hScene.add(pLight2);
+
+      // 3D Cyber Core Assembly positioned cleanly at the X-intersection center
+      const coreGroup = new THREE.Group();
+      const desktopOffset = hw > 980 ? 0.5 : 0;
+      coreGroup.position.set(desktopOffset, 0.15, -18); // Starts deep in Z for 3D entry!
+
+      // Dark metallic faceted core
+      const solidCoreMat = new THREE.MeshStandardMaterial({
+        color: 0x160507,
+        metalness: 0.85,
+        roughness: 0.22,
+        emissive: 0x3b040a,
+        emissiveIntensity: 0.65,
+        flatShading: true
+      });
+      const innerCore = new THREE.Mesh(new THREE.IcosahedronGeometry(1.55, 0), solidCoreMat);
+      coreGroup.add(innerCore);
+
+      // Glowing neon red wireframe outer shell
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: 0xff2e43,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.65
+      });
+      const wireCage = new THREE.Mesh(new THREE.IcosahedronGeometry(1.85, 1), wireMat);
+      coreGroup.add(wireCage);
+
+      // Gyroscope Orbital Ring 1
+      const ringMatA = new THREE.MeshStandardMaterial({
+        color: 0xff2e43,
+        emissive: 0xb91c1c,
+        emissiveIntensity: 0.8,
+        metalness: 0.9,
+        roughness: 0.15
+      });
+      const gyro1 = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.035, 12, 96), ringMatA);
+      gyro1.rotation.x = 1.1;
+      coreGroup.add(gyro1);
+
+      // Gyroscope Orbital Ring 2 (Segmented wireframe look)
+      const gyro2 = new THREE.Mesh(
+        new THREE.TorusGeometry(3.35, 0.025, 10, 80),
+        new THREE.MeshBasicMaterial({ color: 0xff6b7a, transparent: true, opacity: 0.42 })
+      );
+      gyro2.rotation.y = 0.85;
+      coreGroup.add(gyro2);
+
+      // Gyroscope Orbital Ring 3 (Outer tilted ring)
+      const gyro3 = new THREE.Mesh(
+        new THREE.TorusGeometry(4.05, 0.02, 8, 90),
+        new THREE.MeshBasicMaterial({ color: 0xdc2626, wireframe: true, transparent: true, opacity: 0.24 })
+      );
+      gyro3.rotation.x = -0.6;
+      gyro3.rotation.y = -0.5;
+      coreGroup.add(gyro3);
+
+      // Floating 3D Shattered Crystal Shards orbiting around the core
+      const shardsGroup = new THREE.Group();
+      const shardGeo = new THREE.TetrahedronGeometry(0.28, 0);
+      const shardMat = new THREE.MeshStandardMaterial({
+        color: 0x220609,
+        emissive: 0xff2a3c,
+        emissiveIntensity: 0.55,
+        metalness: 0.9,
+        roughness: 0.15,
+        flatShading: true
+      });
+      const shards = [];
+      for (let s = 0; s < 14; s++) {
+        const m = new THREE.Mesh(shardGeo, shardMat);
+        const angle = (s / 14) * Math.PI * 2;
+        const radius = 2.6 + (s % 3) * 0.85;
+        m.position.set(
+          Math.cos(angle) * radius,
+          Math.sin(angle) * radius * 0.72,
+          ((s % 4) - 1.5) * 0.8
+        );
+        m.scale.setScalar(0.65 + (s % 3) * 0.35);
+        shardsGroup.add(m);
+        shards.push({ mesh: m, angle, radius, speed: 0.35 + (s % 4) * 0.12, zOff: m.position.z });
+      }
+      coreGroup.add(shardsGroup);
+      hScene.add(coreGroup);
+
+      let targetZ = 0;
+      let spinBoost = 0;
+      let hMouseX = 0, hMouseY = 0;
+
+      triggerHero3DEntry = () => {
+        coreGroup.position.z = -18;
+        targetZ = 0;
+        spinBoost = 0.28;
+      };
+
+      heroPanelEl.addEventListener('mousemove', (e) => {
+        const r = heroPanelEl.getBoundingClientRect();
+        hMouseX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        hMouseY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      });
+
+      heroPanelEl.addEventListener('click', () => {
+        spinBoost = 0.22;
+      });
+
+      window.addEventListener('resize', () => {
+        const nw = heroPanelEl.clientWidth || 1200;
+        const nh = heroPanelEl.clientHeight || 520;
+        hCam.aspect = nw / nh;
+        hCam.updateProjectionMatrix();
+        hRenderer.setSize(nw, nh);
+        coreGroup.position.x = nw > 980 ? 0.5 : 0;
+      });
+
+      const hClock = new THREE.Clock();
+      function animateHero3D() {
+        const dt = hClock.getElapsedTime();
+        spinBoost *= 0.94;
+
+        // Smooth 3D entry zoom toward viewer
+        coreGroup.position.z += (targetZ - coreGroup.position.z) * 0.08;
+        coreGroup.position.y = 0.15 + Math.sin(dt * 1.4) * 0.12;
+
+        // Cursor-reactive 3D rotation
+        coreGroup.rotation.y += ((hMouseX * 0.45 - coreGroup.rotation.y) * 0.05) + spinBoost;
+        coreGroup.rotation.x += (-hMouseY * 0.32 - coreGroup.rotation.x) * 0.05;
+
+        innerCore.rotation.y = dt * 0.45;
+        innerCore.rotation.x = dt * 0.28;
+        wireCage.rotation.y = -dt * 0.32;
+        wireCage.rotation.z = dt * 0.22;
+
+        gyro1.rotation.z = dt * 0.65;
+        gyro1.rotation.y = Math.sin(dt * 0.5) * 0.4;
+        gyro2.rotation.x = dt * 0.52;
+        gyro2.rotation.z = -dt * 0.35;
+        gyro3.rotation.z = -dt * 0.25;
+
+        shards.forEach((sh, idx) => {
+          const a = sh.angle + dt * sh.speed;
+          sh.mesh.position.x = Math.cos(a) * sh.radius;
+          sh.mesh.position.y = Math.sin(a) * sh.radius * 0.72;
+          sh.mesh.position.z = sh.zOff + Math.sin(dt * 1.8 + idx) * 0.45;
+          sh.mesh.rotation.x = dt * 1.1 + idx;
+          sh.mesh.rotation.y = dt * 0.8 + idx;
+        });
+
+        hRenderer.render(hScene, hCam);
+        requestAnimationFrame(animateHero3D);
+      }
+      animateHero3D();
+    } catch (err) {
+      console.warn('Hero 3D fallback:', err);
     }
   }
 

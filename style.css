@@ -521,12 +521,12 @@ body {
 
 .hero-right {
   position: relative;
-  z-index: 3;
+  z-index: 5;
   height: 440px;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  transform: translateZ(65px);
+  transform: translateZ(36px);
 }
 
 .hero-bg-fx {
@@ -574,13 +574,62 @@ body {
   100% { transform: scale(1.12) translate(-12px, 10px); opacity: 0.95; }
 }
 
+#hero3dCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+}
+
 .shard-x-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  z-index: 3;
   transition: transform 0.2s ease-out;
   transform: translateZ(14px);
+}
+
+/* 3D Hero Entrance Sequence */
+.hero-panel.pre-entry {
+  opacity: 0;
+  transform: perspective(1400px) rotateX(12deg) scale(0.9) translateZ(-120px);
+}
+
+.hero-panel.entered {
+  animation: heroPanel3DIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heroPanel3DIn {
+  0%   { opacity: 0; transform: perspective(1400px) rotateX(10deg) rotateY(-3deg) scale(0.92) translateZ(-90px); }
+  100% { opacity: 1; transform: perspective(1400px) rotateX(0deg) rotateY(0deg) scale(1) translateZ(0); }
+}
+
+.hero-panel.entered .hero-left > * {
+  animation: heroText3DIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-panel.entered .hero-left > *:nth-child(1) { animation-delay: 0.03s; }
+.hero-panel.entered .hero-left > *:nth-child(2) { animation-delay: 0.07s; }
+.hero-panel.entered .hero-left > *:nth-child(3) { animation-delay: 0.11s; }
+.hero-panel.entered .hero-left > *:nth-child(4) { animation-delay: 0.15s; }
+.hero-panel.entered .hero-left > *:nth-child(5) { animation-delay: 0.19s; }
+
+@keyframes heroText3DIn {
+  0%   { opacity: 0; transform: perspective(800px) rotateX(-20deg) translateY(18px) translateZ(-24px); }
+  100% { opacity: 1; transform: perspective(800px) rotateX(0deg) translateY(0) translateZ(0); }
+}
+
+.hero-panel.entered .hero-cutout-img {
+  animation: heroPortrait3DIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heroPortrait3DIn {
+  0%   { opacity: 0; transform: translateY(72px) scale(0.92); }
+  100% { opacity: 1; transform: translateY(46px) scale(1); }
 }
 
 .hero-eyebrow {
@@ -706,7 +755,6 @@ body {
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  transform-style: preserve-3d;
 }
 
 /* Crimson glow aura behind portrait — bright cinematic studio lighting */
