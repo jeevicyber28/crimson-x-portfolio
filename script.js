@@ -185,7 +185,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 2B. HERO CENTER 3D CYBER CORE, GYROSCOPE & SHATTERED CRYSTAL SHARDS
+  // 2B. HERO CENTER 4-PART SPLIT 3D SQUARE ASSEMBLY (Separate -> Join)
   // ------------------------------------------------------------------------
   const hero3dCanvas = document.getElementById('hero3dCanvas');
   if (hero3dCanvas && heroPanelEl && typeof THREE !== 'undefined') {
@@ -200,118 +200,98 @@
       hRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       hRenderer.setSize(hw, hh);
 
-      // Cinematic Crimson + Rim Lighting for 3D Core
-      hScene.add(new THREE.AmbientLight(0x2a0508, 1.4));
-      const pLight1 = new THREE.PointLight(0xff2a3c, 5.5, 35);
-      pLight1.position.set(4, 3, 7);
+      // Lighting
+      hScene.add(new THREE.AmbientLight(0x2a0508, 1.6));
+      const pLight1 = new THREE.PointLight(0xff2a3c, 6.0, 35);
+      pLight1.position.set(4, 4, 8);
       hScene.add(pLight1);
 
-      const pLight2 = new THREE.PointLight(0xff6b7a, 3.2, 28);
-      pLight2.position.set(-5, -3, 5);
+      const pLight2 = new THREE.PointLight(0xff6b7a, 3.5, 30);
+      pLight2.position.set(-5, -4, 6);
       hScene.add(pLight2);
 
-      // 3D Cyber Core Assembly positioned cleanly at the X-intersection center
-      const coreGroup = new THREE.Group();
+      // Assembly group placed right at X-intersection center
+      const squareGroup = new THREE.Group();
       const desktopOffset = hw > 980 ? 0.5 : 0;
-      coreGroup.position.set(desktopOffset, 0.15, -18); // Starts deep in Z for 3D entry!
+      squareGroup.position.set(desktopOffset, 0.1, -18);
 
-      // Dark metallic faceted core
-      const solidCoreMat = new THREE.MeshStandardMaterial({
-        color: 0x160507,
-        metalness: 0.85,
-        roughness: 0.22,
-        emissive: 0x3b040a,
-        emissiveIntensity: 0.65,
-        flatShading: true
-      });
-      const innerCore = new THREE.Mesh(new THREE.IcosahedronGeometry(1.55, 0), solidCoreMat);
-      coreGroup.add(innerCore);
-
-      // Glowing neon red wireframe outer shell
-      const wireMat = new THREE.MeshBasicMaterial({
-        color: 0xff2e43,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.65
-      });
-      const wireCage = new THREE.Mesh(new THREE.IcosahedronGeometry(1.85, 1), wireMat);
-      coreGroup.add(wireCage);
-
-      // Gyroscope Orbital Ring 1
-      const ringMatA = new THREE.MeshStandardMaterial({
-        color: 0xff2e43,
-        emissive: 0xb91c1c,
-        emissiveIntensity: 0.8,
-        metalness: 0.9,
-        roughness: 0.15
-      });
-      const gyro1 = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.035, 12, 96), ringMatA);
-      gyro1.rotation.x = 1.1;
-      coreGroup.add(gyro1);
-
-      // Gyroscope Orbital Ring 2 (Segmented wireframe look)
-      const gyro2 = new THREE.Mesh(
-        new THREE.TorusGeometry(3.35, 0.025, 10, 80),
-        new THREE.MeshBasicMaterial({ color: 0xff6b7a, transparent: true, opacity: 0.42 })
+      // Glowing Crimson Energy Core hidden inside when joined, revealed when 4 parts separate
+      const coreMesh = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.68, 0),
+        new THREE.MeshBasicMaterial({ color: 0xff2e43, wireframe: true, transparent: true, opacity: 0.9 })
       );
-      gyro2.rotation.y = 0.85;
-      coreGroup.add(gyro2);
+      squareGroup.add(coreMesh);
 
-      // Gyroscope Orbital Ring 3 (Outer tilted ring)
-      const gyro3 = new THREE.Mesh(
-        new THREE.TorusGeometry(4.05, 0.02, 8, 90),
-        new THREE.MeshBasicMaterial({ color: 0xdc2626, wireframe: true, transparent: true, opacity: 0.24 })
+      const coreGlow = new THREE.Mesh(
+        new THREE.BoxGeometry(0.55, 0.55, 0.55),
+        new THREE.MeshStandardMaterial({ color: 0xff2e43, emissive: 0xff1e34, emissiveIntensity: 2.2 })
       );
-      gyro3.rotation.x = -0.6;
-      gyro3.rotation.y = -0.5;
-      coreGroup.add(gyro3);
+      squareGroup.add(coreGlow);
 
-      // Floating 3D Shattered Crystal Shards orbiting around the core
-      const shardsGroup = new THREE.Group();
-      const shardGeo = new THREE.TetrahedronGeometry(0.28, 0);
-      const shardMat = new THREE.MeshStandardMaterial({
-        color: 0x220609,
-        emissive: 0xff2a3c,
-        emissiveIntensity: 0.55,
-        metalness: 0.9,
-        roughness: 0.15,
-        flatShading: true
+      // 4 Separate 3D Square Quadrants that separate & snap-join cleanly
+      const blockGeo = new THREE.BoxGeometry(1.62, 1.62, 0.54);
+      const edgeGeo = new THREE.EdgesGeometry(blockGeo);
+      const blockMat = new THREE.MeshStandardMaterial({
+        color: 0x1e0609,
+        metalness: 0.78,
+        roughness: 0.16,
+        emissive: 0x5c0610,
+        emissiveIntensity: 0.9
       });
-      const shards = [];
-      for (let s = 0; s < 14; s++) {
-        const m = new THREE.Mesh(shardGeo, shardMat);
-        const angle = (s / 14) * Math.PI * 2;
-        const radius = 2.6 + (s % 3) * 0.85;
-        m.position.set(
-          Math.cos(angle) * radius,
-          Math.sin(angle) * radius * 0.72,
-          ((s % 4) - 1.5) * 0.8
-        );
-        m.scale.setScalar(0.65 + (s % 3) * 0.35);
-        shardsGroup.add(m);
-        shards.push({ mesh: m, angle, radius, speed: 0.35 + (s % 4) * 0.12, zOff: m.position.z });
-      }
-      coreGroup.add(shardsGroup);
-      hScene.add(coreGroup);
+      const edgeMat = new THREE.LineBasicMaterial({ color: 0xff3b52, transparent: true, opacity: 1.0 });
+      const innerFaceGeo = new THREE.BoxGeometry(1.25, 1.25, 0.56);
+      const innerFaceMat = new THREE.MeshBasicMaterial({ color: 0xff2e43, wireframe: true, transparent: true, opacity: 0.28 });
+
+      // Quadrant base coordinates (when tightly joined: ±0.85 so crisp glowing 4-part cross seam shows)
+      const quadCoords = [
+        { bx: -0.85, by:  0.85, sx: -1, sy:  1, rz:  0.28 }, // Top-Left
+        { bx:  0.85, by:  0.85, sx:  1, sy:  1, rz: -0.28 }, // Top-Right
+        { bx: -0.85, by: -0.85, sx: -1, sy: -1, rz: -0.28 }, // Bottom-Left
+        { bx:  0.85, by: -0.85, sx:  1, sy: -1, rz:  0.28 }  // Bottom-Right
+      ];
+
+      const quadrants = quadCoords.map((q) => {
+        const qGrp = new THREE.Group();
+        qGrp.add(new THREE.Mesh(blockGeo, blockMat));
+        qGrp.add(new THREE.LineSegments(edgeGeo, edgeMat));
+        qGrp.add(new THREE.Mesh(innerFaceGeo, innerFaceMat));
+        qGrp.position.set(q.bx, q.by, 0);
+        squareGroup.add(qGrp);
+        return { grp: qGrp, ...q };
+      });
+
+      // Outer faint framing square ring
+      const frameGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(4.0, 4.0, 0.12));
+      const outerFrame = new THREE.LineSegments(
+        frameGeo,
+        new THREE.LineBasicMaterial({ color: 0xef233c, transparent: true, opacity: 0.35 })
+      );
+      outerFrame.position.z = -0.35;
+      squareGroup.add(outerFrame);
+
+      hScene.add(squareGroup);
 
       let targetZ = 0;
-      let spinBoost = 0;
+      let entrySep = 2.2; // Starts separated on entry and snaps smoothly together!
+      let clickExplode = 0;
+      let isHover = false;
       let hMouseX = 0, hMouseY = 0;
 
       triggerHero3DEntry = () => {
-        coreGroup.position.z = -18;
+        squareGroup.position.z = -14;
         targetZ = 0;
-        spinBoost = 0.28;
+        entrySep = 2.4;
       };
 
+      heroPanelEl.addEventListener('mouseenter', () => { isHover = true; });
+      heroPanelEl.addEventListener('mouseleave', () => { isHover = false; });
       heroPanelEl.addEventListener('mousemove', (e) => {
         const r = heroPanelEl.getBoundingClientRect();
         hMouseX = ((e.clientX - r.left) / r.width - 0.5) * 2;
         hMouseY = ((e.clientY - r.top) / r.height - 0.5) * 2;
       });
-
       heroPanelEl.addEventListener('click', () => {
-        spinBoost = 0.22;
+        clickExplode = 1.65; // Explodes 4 parts apart in 3D then snaps back together!
       });
 
       window.addEventListener('resize', () => {
@@ -320,41 +300,51 @@
         hCam.aspect = nw / nh;
         hCam.updateProjectionMatrix();
         hRenderer.setSize(nw, nh);
-        coreGroup.position.x = nw > 980 ? 0.5 : 0;
+        squareGroup.position.x = nw > 980 ? 0.5 : 0;
       });
 
       const hClock = new THREE.Clock();
       function animateHero3D() {
         const dt = hClock.getElapsedTime();
-        spinBoost *= 0.94;
 
-        // Smooth 3D entry zoom toward viewer
-        coreGroup.position.z += (targetZ - coreGroup.position.z) * 0.08;
-        coreGroup.position.y = 0.15 + Math.sin(dt * 1.4) * 0.12;
+        // Decay entry separation & click burst cleanly back to joined state
+        entrySep *= 0.92;
+        clickExplode *= 0.93;
 
-        // Cursor-reactive 3D rotation
-        coreGroup.rotation.y += ((hMouseX * 0.45 - coreGroup.rotation.y) * 0.05) + spinBoost;
-        coreGroup.rotation.x += (-hMouseY * 0.32 - coreGroup.rotation.x) * 0.05;
+        // Smooth periodic separate -> hold joined -> separate -> join wave
+        // Wave stays joined ~50% of time and cleanly separates the 4 parts ~50% of time
+        const rawWave = Math.sin(dt * 1.15);
+        const cycleSep = Math.max(0, rawWave) * 0.72;
+        const hoverSep = isHover ? 0.25 : 0;
+        const sep = entrySep + clickExplode + cycleSep + hoverSep;
 
-        innerCore.rotation.y = dt * 0.45;
-        innerCore.rotation.x = dt * 0.28;
-        wireCage.rotation.y = -dt * 0.32;
-        wireCage.rotation.z = dt * 0.22;
+        // Position & 3D tilt of whole split-square assembly
+        squareGroup.position.z += (targetZ - squareGroup.position.z) * 0.085;
+        squareGroup.position.y = 0.1 + Math.sin(dt * 1.3) * 0.08;
 
-        gyro1.rotation.z = dt * 0.65;
-        gyro1.rotation.y = Math.sin(dt * 0.5) * 0.4;
-        gyro2.rotation.x = dt * 0.52;
-        gyro2.rotation.z = -dt * 0.35;
-        gyro3.rotation.z = -dt * 0.25;
+        const targetRotY = (isHover ? hMouseX * 0.55 : Math.sin(dt * 0.55) * 0.26);
+        const targetRotX = (isHover ? -hMouseY * 0.4 : Math.cos(dt * 0.45) * 0.18);
+        squareGroup.rotation.y += (targetRotY - squareGroup.rotation.y) * 0.06;
+        squareGroup.rotation.x += (targetRotX - squareGroup.rotation.x) * 0.06;
+        squareGroup.rotation.z = Math.sin(dt * 0.35) * 0.08;
 
-        shards.forEach((sh, idx) => {
-          const a = sh.angle + dt * sh.speed;
-          sh.mesh.position.x = Math.cos(a) * sh.radius;
-          sh.mesh.position.y = Math.sin(a) * sh.radius * 0.72;
-          sh.mesh.position.z = sh.zOff + Math.sin(dt * 1.8 + idx) * 0.45;
-          sh.mesh.rotation.x = dt * 1.1 + idx;
-          sh.mesh.rotation.y = dt * 0.8 + idx;
+        // Move each of the 4 square quadrants separately and rotate slightly when parted
+        quadrants.forEach((q, idx) => {
+          const zShift = (idx % 2 === 0 ? 1 : -1) * sep * 0.42;
+          q.grp.position.x = q.bx + q.sx * sep;
+          q.grp.position.y = q.by + q.sy * sep;
+          q.grp.position.z = zShift;
+          q.grp.rotation.z = q.rz * Math.min(1.5, sep * 0.8);
+          q.grp.rotation.x = q.sy * Math.min(0.6, sep * 0.35);
+          q.grp.rotation.y = q.sx * Math.min(0.6, sep * 0.35);
         });
+
+        // Inner core glow spins faster when square parts open
+        coreMesh.rotation.y = dt * (0.9 + sep);
+        coreMesh.rotation.x = dt * 0.6;
+        coreGlow.rotation.y = -dt * 1.1;
+        coreGlow.scale.setScalar(0.75 + Math.min(0.65, sep * 0.45));
+        outerFrame.rotation.z = -dt * 0.25;
 
         hRenderer.render(hScene, hCam);
         requestAnimationFrame(animateHero3D);
@@ -511,6 +501,17 @@
   const gridView = document.getElementById('projectsGridView');
   const carouselStage = document.getElementById('carouselStage');
   let currentIdx = 0;
+  let dragOffsetPx = 0;
+  let isDragging = false;
+  let startX = 0;
+  let hasDragged = false;
+
+  if (carouselStage && !carouselStage.querySelector('.swipe-hint')) {
+    const hint = document.createElement('div');
+    hint.className = 'swipe-hint';
+    hint.textContent = '← SWIPE OR DRAG IN 3D TO EXPLORE →';
+    carouselStage.appendChild(hint);
+  }
 
   function renderCarousel() {
     if (!carouselTrack) return;
@@ -535,6 +536,7 @@
         </div>
       `;
       card.addEventListener('click', () => {
+        if (hasDragged) return;
         if (idx === currentIdx) {
           openProjectModal(proj);
         } else {
@@ -563,33 +565,94 @@
     const total = cards.length;
     const isMobile = window.innerWidth < 680;
     const spreadX = isMobile ? 210 : 320;
+    const fractionalShift = dragOffsetPx / spreadX;
 
     cards.forEach((card, i) => {
       let offset = i - currentIdx;
       if (offset > total / 2) offset -= total;
       if (offset < -total / 2) offset += total;
+      const liveOffset = offset + fractionalShift;
+      const abs = Math.abs(liveOffset);
 
-      const abs = Math.abs(offset);
-      card.classList.toggle('active', offset === 0);
+      card.classList.toggle('active', Math.abs(offset) === 0 && !isDragging);
 
-      if (abs > 2) {
+      if (abs > 2.4) {
         card.style.opacity = '0';
         card.style.pointerEvents = 'none';
-        card.style.transform = `translateX(${offset * spreadX}px) scale(0.65)`;
+        card.style.transform = `translateX(${liveOffset * spreadX}px) scale(0.65)`;
         card.style.zIndex = '0';
       } else {
-        const tx = offset * spreadX;
-        const tz = -abs * 140;
-        const ry = offset * -22;
-        const scale = 1 - abs * 0.14;
-        card.style.opacity = offset === 0 ? '1' : String(0.68 - abs * 0.18);
+        const tx = liveOffset * spreadX;
+        const tz = -abs * 145;
+        const ry = liveOffset * -24;
+        const rx = isDragging ? Math.min(8, Math.abs(fractionalShift) * 6) : 0;
+        const scale = Math.max(0.65, 1 - abs * 0.14);
+        card.style.opacity = String(Math.max(0.12, 1 - abs * 0.34));
         card.style.pointerEvents = 'auto';
-        card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`;
-        card.style.zIndex = String(10 - abs);
+        card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${scale})`;
+        card.style.zIndex = String(Math.round(20 - abs * 4));
       }
     });
 
     dots.forEach((d, i) => d.classList.toggle('active', i === currentIdx));
+  }
+
+  // Interactive Pointer / Touch Swipe & Trackpad Wheel for 3D Carousel
+  if (carouselStage) {
+    const startDrag = (clientX) => {
+      isDragging = true;
+      hasDragged = false;
+      startX = clientX;
+      dragOffsetPx = 0;
+      carouselStage.classList.add('dragging');
+    };
+    const moveDrag = (clientX) => {
+      if (!isDragging) return;
+      dragOffsetPx = clientX - startX;
+      if (Math.abs(dragOffsetPx) > 8) hasDragged = true;
+      updateCarouselPositions();
+    };
+    const endDrag = () => {
+      if (!isDragging) return;
+      isDragging = false;
+      carouselStage.classList.remove('dragging');
+      if (dragOffsetPx < -60) {
+        currentIdx = (currentIdx + 1) % projects.length;
+      } else if (dragOffsetPx > 60) {
+        currentIdx = (currentIdx - 1 + projects.length) % projects.length;
+      }
+      dragOffsetPx = 0;
+      updateCarouselPositions();
+      setTimeout(() => { hasDragged = false; }, 60);
+    };
+
+    carouselStage.addEventListener('mousedown', (e) => {
+      if (e.target.closest('.carousel-nav') || e.target.closest('.c-dot')) return;
+      startDrag(e.clientX);
+    });
+    window.addEventListener('mousemove', (e) => moveDrag(e.clientX));
+    window.addEventListener('mouseup', endDrag);
+
+    carouselStage.addEventListener('touchstart', (e) => {
+      if (e.touches.length) startDrag(e.touches[0].clientX);
+    }, { passive: true });
+    carouselStage.addEventListener('touchmove', (e) => {
+      if (e.touches.length) moveDrag(e.touches[0].clientX);
+    }, { passive: true });
+    carouselStage.addEventListener('touchend', endDrag);
+
+    let wheelLock = false;
+    carouselStage.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) > 18 && !wheelLock) {
+        e.preventDefault();
+        wheelLock = true;
+        currentIdx = e.deltaX > 0
+          ? (currentIdx + 1) % projects.length
+          : (currentIdx - 1 + projects.length) % projects.length;
+        updateCarouselPositions();
+        setTimeout(() => { wheelLock = false; }, 320);
+      }
+    }, { passive: false });
   }
 
   function renderProjectGrid() {
@@ -812,18 +875,52 @@
     });
   }
 
-  // Active Navbar highlight on scroll
+  // Active Navbar highlight & 3D Scroll Depth Motion across sections
   const sections = document.querySelectorAll('section[id]');
+  const scroll3DBlocks = document.querySelectorAll('.section-block, .about-card, .acc-item, .certs-panel, .contact-stack');
   const navLinks = document.querySelectorAll('.nav-link');
-  window.addEventListener('scroll', () => {
-    let current = '';
+
+  function updateScroll3D() {
+    const vh = window.innerHeight || 900;
+    const centerY = vh * 0.52;
+
     sections.forEach(sec => {
       if (window.scrollY >= sec.offsetTop - 160) {
-        current = sec.id;
+        const activeId = sec.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+        });
       }
     });
-    navLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+
+    scroll3DBlocks.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      // Compute normalized offset from viewport center (-1 above, 0 centered, +1 below)
+      const elCenter = rect.top + rect.height * 0.5;
+      const dist = (elCenter - centerY) / vh;
+      const clamped = Math.max(-1.2, Math.min(1.2, dist));
+
+      // Keep centered sections completely flat & crisp (deadzone ±0.28)
+      if (Math.abs(clamped) < 0.28) {
+        el.style.transform = 'perspective(1400px) rotateX(0deg) translateZ(0px) scale(1)';
+      } else {
+        const tilt = (clamped - Math.sign(clamped) * 0.28) * -8.5;
+        const depth = Math.abs(clamped - Math.sign(clamped) * 0.28) * -45;
+        const sc = Math.max(0.94, 1 - Math.abs(clamped - Math.sign(clamped) * 0.28) * 0.05);
+        el.style.transform = `perspective(1400px) rotateX(${tilt.toFixed(2)}deg) translateZ(${depth.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+      }
     });
-  });
+  }
+
+  let scrollTicking = false;
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        updateScroll3D();
+        scrollTicking = false;
+      });
+    }
+  }, { passive: true });
+  updateScroll3D();
 })();

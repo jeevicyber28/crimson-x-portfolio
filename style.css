@@ -440,6 +440,9 @@ body {
 
 .section-block {
   padding: 84px 0 30px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.25s ease-out;
 }
 
 .sec-head-center {
@@ -878,12 +881,34 @@ body {
 
 .carousel-stage {
   position: relative;
-  height: 390px;
-  perspective: 1200px;
+  height: 410px;
+  perspective: 1350px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-top: 10px;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.carousel-stage.dragging {
+  cursor: grabbing;
+}
+
+.carousel-stage.dragging .c-card {
+  transition: none !important;
+}
+
+.swipe-hint {
+  position: absolute;
+  bottom: -24px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.36);
+  text-transform: uppercase;
+  pointer-events: none;
 }
 
 .carousel-track {
