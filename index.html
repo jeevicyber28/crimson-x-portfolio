@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JEEVIRAJ V — Cybersecurity Analyst &amp; Ethical Hacker</title>
+  <meta name="description" content="Portfolio of Jeeviraj V: Cybersecurity Analyst, SOC & DFIR Specialist, Ethical Hacker, 1st Place Mirage & AURA CTF Champion, Rank #6 Global CSS CTF Sydney.">
+  <meta name="keywords" content="Jeeviraj V, jeevicyber28, cybersecurity portfolio, SOC analyst, ethical hacker, cybersec-toolkit, nightwatch-soc, BitBr34kers">
+  <meta name="author" content="Jeeviraj V">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       CINEMATIC PRELOADER (Matching Video 0:00)
+       ========================================================================= -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-counter" id="preloaderCounter">00</div>
+    <div class="preloader-center">
+      <div class="preloader-line"></div>
+      <p class="preloader-tagline">EVERY PACKET TELLS A STORY</p>
+      <span class="preloader-sub">INITIALIZING SECURITY TELEMETRY...</span>
+    </div>
+    <button class="preloader-skip" id="preloaderSkip" type="button">SKIP INTRO →</button>
+  </div>
+
+  <!-- =========================================================================
+       AMBIENT DARK CRIMSON BACKGROUND & PARTICLE CANVAS
+       ========================================================================= -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow-orb orb-top-left"></div>
+    <div class="glow-orb orb-mid-right"></div>
+    <div class="glow-orb orb-bottom-left"></div>
+    <div class="vignette-overlay"></div>
+    <canvas id="emberCanvas"></canvas>
+  </div>
+
+  <!-- =========================================================================
+       TOP NAVIGATION BAR (Matching Video 0:01)
+       ========================================================================= -->
+  <header class="navbar" id="navbar">
+    <div class="nav-shell">
+      <a href="#home" class="brand-pill">
+        <span class="brand-badge">J</span>
+        <span class="brand-name">JEEVIRAJ<span class="dot">.</span>V</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#work" class="nav-link">PROJECTS</a>
+        <a href="#about" class="nav-link">ABOUT</a>
+        <a href="#capabilities" class="nav-link">CAPABILITIES</a>
+        <a href="#skills" class="nav-link">SKILLS</a>
+        <a href="#honors" class="nav-link">HONORS</a>
+        <a href="#contact" class="nav-link">CONTACT</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="resume.pdf" download="Jeeviraj_V_Resume.pdf" class="btn-cv" title="Download CV">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>CV</span>
+        </a>
+        <a href="#contact" class="btn-talk">LET'S TALK</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#work" class="drawer-link">PROJECTS</a>
+    <a href="#about" class="drawer-link">ABOUT</a>
+    <a href="#capabilities" class="drawer-link">CAPABILITIES</a>
+    <a href="#skills" class="drawer-link">SKILLS</a>
+    <a href="#honors" class="drawer-link">CTF HONORS &amp; CERTS</a>
+    <a href="#contact" class="drawer-link">CONTACT</a>
+    <a href="resume.pdf" download="Jeeviraj_V_Resume.pdf" class="drawer-link highlight">DOWNLOAD CV ↓</a>
+  </div>
+
+  <main class="main-wrap">
+
+    <!-- =======================================================================
+         1. HERO SECTION — SHATTERED X GLASS PANEL & CUTOUT PORTRAIT (0:01-0:04)
+         ======================================================================= -->
+    <section class="hero-section" id="home">
+      <div class="hero-panel" id="heroPanel">
+
+        <!-- Shattered Crimson X Beams & Smoke Backdrop -->
+        <div class="hero-bg-fx" aria-hidden="true">
+          <div class="crimson-smoke smoke-1"></div>
+          <div class="crimson-smoke smoke-2"></div>
+          <div class="crimson-smoke smoke-3"></div>
+
+          <!-- Shattered Glass X Beam Lines (Matching Video Frame 0:02) -->
+          <svg class="shard-x-svg" viewBox="0 0 1400 760" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="beamRed" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff2b2b" stop-opacity="0.75"/>
+                <stop offset="50%" stop-color="#991b1b" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#ef4444" stop-opacity="0.8"/>
+              </linearGradient>
+              <linearGradient id="shardDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#140606" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#050202" stop-opacity="0.92"/>
+              </linearGradient>
+              <filter id="redGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Translucent Dark Glass Facet Polygons forming the fractured frame -->
+            <polygon points="0,0 320,0 560,390 420,760 0,760" fill="url(#shardDark)" stroke="rgba(255,48,48,0.28)" stroke-width="1.5"/>
+            <polygon points="345,0 645,0 795,315 585,375" fill="rgba(18,5,5,0.45)" stroke="rgba(255,48,48,0.35)" stroke-width="1.5"/>
+            <polygon points="675,0 1065,0 820,305" fill="rgba(20,4,4,0.38)" stroke="rgba(255,60,60,0.42)" stroke-width="1.5"/>
+            <polygon points="1095,0 1400,0 1400,760 1120,760 850,335" fill="rgba(12,4,4,0.62)" stroke="rgba(255,48,48,0.32)" stroke-width="1.5"/>
+            <polygon points="445,760 585,405 815,345 1090,760" fill="rgba(10,3,3,0.42)" stroke="rgba(255,48,48,0.35)" stroke-width="1.5"/>
+
+            <!-- Glowing Red X Seam Beams -->
+            <line x1="330" y1="-10" x2="825" y2="770" stroke="url(#beamRed)" stroke-width="3" filter="url(#redGlow)"/>
+            <line x1="1085" y1="-10" x2="430" y2="770" stroke="url(#beamRed)" stroke-width="3" filter="url(#redGlow)"/>
+            <line x1="575" y1="390" x2="830" y2="325" stroke="#ff3b3b" stroke-width="2" stroke-opacity="0.65" filter="url(#redGlow)"/>
+          </svg>
+        </div>
+
+        <!-- Left Text Column -->
+        <div class="hero-left">
+          <div class="hero-eyebrow">
+            <span class="pulse-red"></span>
+            <span>CYBERSECURITY ANALYST &bull; TEAM BITBR34KERS</span>
+          </div>
+
+          <h1 class="hero-title">JEEVIRAJ V</h1>
+
+          <div class="hero-role">
+            SOC &amp; DFIR SPECIALIST &nbsp;|&nbsp; ETHICAL HACKER
+          </div>
+
+          <p class="hero-desc">
+            Turning threat telemetry into intelligence, breaking web apps &amp; networks in global CTFs, and building resilient SOC platforms.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#work" class="btn-hero-pill">
+              <span>VIEW MY WORK</span>
+              <span class="circle-arrow">↓</span>
+            </a>
+            <a href="#contact" class="btn-hero-ghost">GET IN TOUCH</a>
+          </div>
+        </div>
+
+        <!-- Right Cutout Portrait Framed by X Beams -->
+        <div class="hero-right">
+          <div class="portrait-stage">
+            <div class="portrait-crimson-aura"></div>
+            <img src="profile_cutout.png" alt="Jeeviraj V — Cybersecurity Analyst" class="hero-cutout-img">
+            <!-- Subtle dark vignette blend at bottom of shirt -->
+            <div class="portrait-bottom-fade"></div>
+            <!-- Overlay dark glass diagonal beam passing subtly across foreground like in video -->
+            <div class="foreground-x-seam"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- =====================================================================
+           HERO STATS ROW (Matching Video 0:05 — 3 Cards Directly Below Hero)
+           ===================================================================== -->
+      <div class="hero-stats-grid">
+        <div class="stat-box reveal">
+          <div class="stat-num">24<span class="text-red">+</span></div>
+          <div class="stat-label">VERIFIED CTF &amp; CYBER HONORS</div>
+        </div>
+        <div class="stat-box reveal">
+          <div class="stat-num">06</div>
+          <div class="stat-label">SECURITY PLATFORMS BUILT</div>
+        </div>
+        <div class="stat-box reveal">
+          <div class="stat-num">8.01<span class="text-red">+</span></div>
+          <div class="stat-label">CGPA &bull; ZERO ARREARS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         2. PROJECTS / CAMPAIGNS 3D SHOWCASE SECTION (Matching Video 0:06-0:09)
+         ======================================================================= -->
+    <section class="section-block" id="work">
+      <div class="sec-head-center reveal">
+        <span class="sec-eyebrow">FEATURED WORK</span>
+        <h2 class="sec-title">PROJECTS<span class="text-red">.</span></h2>
+        <div class="red-underline"></div>
+
+        <div class="view-switch-pill" id="projectViewSwitch">
+          <button class="switch-btn active" data-mode="carousel">3D Showcase</button>
+          <button class="switch-btn" data-mode="grid">All 6 Projects Grid</button>
+        </div>
+      </div>
+
+      <!-- 3D Perspective Coverflow Stage (Video 0:08) -->
+      <div class="carousel-stage" id="carouselStage">
+        <button class="carousel-nav prev" id="prevProjBtn" aria-label="Previous project">‹</button>
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Populated dynamically from projects data -->
+        </div>
+        <button class="carousel-nav next" id="nextProjBtn" aria-label="Next project">›</button>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+
+      <!-- 6-Card Grid Mode (Video 0:09) -->
+      <div class="projects-grid-view hidden" id="projectsGridView">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         3. ABOUT SECTION + HANGING PORTRAIT FRAME (Matching Video 0:10-0:12)
+         ======================================================================= -->
+    <section class="section-block" id="about">
+      <div class="about-grid">
+
+        <!-- Left Column -->
+        <div class="about-left reveal">
+          <span class="sec-eyebrow">WHO I AM</span>
+          <h2 class="about-heading">
+            ABOUT<br>
+            <span>JEEVIRAJ<span class="text-red">.</span></span>
+          </h2>
+
+          <div class="about-card">
+            <p class="about-bio">
+              I'm <strong>Jeeviraj V</strong>, a 3rd-year <strong>B.E. CSE (Cyber Security)</strong> undergraduate at <strong>Sri Shakthi Institute of Engineering and Technology, Coimbatore</strong> (CGPA 8.01, Zero Arrears) and core member of competitive CTF team <strong>BitBr34kers</strong>.
+            </p>
+            <p class="about-bio">
+              I specialize in <strong>SOC Operations, Threat Detection Engineering, Penetration Testing, and AI Security</strong>. From winning 1st Place at Mirage CTF 2.0 &amp; AURA CTF to ranking #6 globally out of 799 teams in CSS CTF Sydney, I build real defensive platforms like <strong>CyberSec Toolkit</strong> and <strong>Nightwatch SOC</strong> alongside hands-on internships at <strong>K7 Academy, BCBuzz, Prodigy InfoTech, and SkillCraft</strong>.
+            </p>
+
+            <div class="about-edu-strip">
+              <div class="edu-mini">
+                <span class="edu-tag">B.E. CYBER SECURITY</span>
+                <strong>Sri Shakthi Institute (2024–2028)</strong>
+                <small>CGPA 8.01 / 10.0 &bull; 0 Arrears</small>
+              </div>
+              <div class="edu-mini">
+                <span class="edu-tag">SCHOOLING</span>
+                <strong>HSC 83% &bull; SSLC 78%</strong>
+                <small>Vellore &amp; Thiruvannamalai, TN</small>
+              </div>
+            </div>
+
+            <div class="about-pill-row">
+              <span class="micro-pill red">SOC ANALYST</span>
+              <span class="micro-pill red">ETHICAL HACKER</span>
+              <span class="micro-pill">CLLMSE CERTIFIED</span>
+              <span class="micro-pill">PYTHON &amp; JAVA (BASICS)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: THE HANGING PORTRAIT FRAME (Exact Match Video 0:10-0:11) -->
+        <div class="about-right reveal">
+          <div class="hanging-stage">
+            <div class="wall-pin"></div>
+            <div class="hanging-wires">
+              <div class="wire wire-left"></div>
+              <div class="wire wire-right"></div>
+            </div>
+            <div class="hanging-frame">
+              <div class="frame-corner-rivets">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="frame-inner-glow"></div>
+              <img src="profile_cutout.png" alt="Jeeviraj V Hanging Frame" class="hanging-portrait-img">
+              <div class="frame-caption-overlay">
+                <div class="frame-name">JEEVIRAJ</div>
+                <div class="frame-title">CYBERSECURITY ANALYST</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. CAPABILITIES & INTERNSHIPS ACCORDION (Matching Video 0:13-0:15)
+         ======================================================================= -->
+    <section class="section-block" id="capabilities">
+      <div class="sec-head-center reveal">
+        <span class="sec-eyebrow">WHAT I DO &amp; EXPERIENCE</span>
+        <h2 class="sec-title">CAPABILITIES<span class="text-red">.</span></h2>
+        <div class="red-underline"></div>
+      </div>
+
+      <div class="accordion-stack" id="capabilitiesList">
+
+        <div class="acc-item active reveal">
+          <button class="acc-header" type="button">
+            <div class="acc-left">
+              <span class="acc-num">01</span>
+              <div class="acc-title-wrap">
+                <div class="acc-title-row">
+                  <span class="acc-title">SOC Operations &amp; SIEM Engineering</span>
+                  <span class="acc-badge">CORE</span>
+                </div>
+                <span class="acc-sub">Log ingestion, ECS normalization, MITRE ATT&amp;CK mapping, and sliding-window threat correlation.</span>
+              </div>
+            </div>
+            <div class="acc-right">
+              <span class="acc-action-pill">Nightwatch SOC</span>
+              <span class="acc-plus">+</span>
+            </div>
+          </button>
+          <div class="acc-body">
+            <p>Architected <strong>Nightwatch SOC</strong> with automated YAML detection rules (Brute Force T1110, SQLi T1190, Encoded PowerShell T1059.001, Privilege Escalation T1068) and worked hands-on with Wazuh SIEM, Splunk, and alert triage lifecycles.</p>
+          </div>
+        </div>
+
+        <div class="acc-item reveal">
+          <button class="acc-header" type="button">
+            <div class="acc-left">
+              <span class="acc-num">02</span>
+              <div class="acc-title-wrap">
+                <div class="acc-title-row">
+                  <span class="acc-title">Web App Pentesting &amp; VAPT</span>
+                  <span class="acc-badge">BCBUZZ INTERN</span>
+                </div>
+                <span class="acc-sub">OWASP Top 10 auditing, CMS security testing, API exploitation, and CVSS v3.1 reporting.</span>
+              </div>
+            </div>
+            <div class="acc-right">
+              <span class="acc-action-pill">Offensive Sec</span>
+              <span class="acc-plus">+</span>
+            </div>
+          </button>
+          <div class="acc-body">
+            <p>Completed the <strong>Cyber Guard CMS Penetration Testing Global Program (BCBuzz Technologies)</strong>. Executed black-box &amp; gray-box audits uncovering IDOR, CSRF, XSS, and SQL injection vectors with actionable remediation advisories.</p>
+          </div>
+        </div>
+
+        <div class="acc-item reveal">
+          <button class="acc-header" type="button">
+            <div class="acc-left">
+              <span class="acc-num">03</span>
+              <div class="acc-title-wrap">
+                <div class="acc-title-row">
+                  <span class="acc-title">Malware &amp; Threat Research</span>
+                  <span class="acc-badge">K7 ACADEMY</span>
+                </div>
+                <span class="acc-sub">Binary triage, IoC extraction, heuristic rule writing, and endpoint behavior analysis.</span>
+              </div>
+            </div>
+            <div class="acc-right">
+              <span class="acc-action-pill">Threat Intel</span>
+              <span class="acc-plus">+</span>
+            </div>
+          </button>
+          <div class="acc-body">
+            <p>Awarded an exclusive cybersecurity internship with <strong>K7 Academy / K7 Computing</strong> via Mirage International CTF. Focused on static/dynamic artifact extraction, C2 pattern identification, and threat intelligence enrichment.</p>
+          </div>
+        </div>
+
+        <div class="acc-item reveal">
+          <button class="acc-header" type="button">
+            <div class="acc-left">
+              <span class="acc-num">04</span>
+              <div class="acc-title-wrap">
+                <div class="acc-title-row">
+                  <span class="acc-title">AI Security &amp; Explainable ML Defense</span>
+                  <span class="acc-badge">CLLMSE CERTIFIED</span>
+                </div>
+                <span class="acc-sub">Prompt injection defense, ML intrusion detection (AI-NIDS), and Explainable phishing defense.</span>
+              </div>
+            </div>
+            <div class="acc-right">
+              <span class="acc-action-pill">AI &amp; Cyber</span>
+              <span class="acc-plus">+</span>
+            </div>
+          </button>
+          <div class="acc-body">
+            <p><strong>Certified LLM Security Expert (Red Team Leaders)</strong> and published IJRES author (<em>Phishing Detection Using CyberGuard AI</em>). Built <strong>CyberSec Toolkit</strong> with Explainable ML URL classification and <strong>AI-NIDS</strong> with &gt;98% accuracy on NSL-KDD.</p>
+          </div>
+        </div>
+
+        <div class="acc-item reveal">
+          <button class="acc-header" type="button">
+            <div class="acc-left">
+              <span class="acc-num">05</span>
+              <div class="acc-title-wrap">
+                <div class="acc-title-row">
+                  <span class="acc-title">Network Forensics &amp; Linux Hardening</span>
+                  <span class="acc-badge">PRODIGY &amp; SKILLCRAFT</span>
+                </div>
+                <span class="acc-sub">Packet dissection in Wireshark &amp; Scapy, Python crypto utilities, and iptables server hardening.</span>
+              </div>
+            </div>
+            <div class="acc-right">
+              <span class="acc-action-pill">DFIR &amp; NetSec</span>
+              <span class="acc-plus">+</span>
+            </div>
+          </button>
+          <div class="acc-body">
+            <p>During internships at <strong>Prodigy InfoTech</strong> and <strong>SkillCraft Technology</strong>, engineered Python network tools, dissected anomalous TCP/UDP traffic bursts in Wireshark, and hardened Linux auth endpoints.</p>
+          </div>
+        </div>
+
+        <div class="acc-item reveal">
+          <button class="acc-header" type="button">
+            <div class="acc-left">
+              <span class="acc-num">06</span>
+              <div class="acc-title-wrap">
+                <div class="acc-title-row">
+                  <span class="acc-title">Secure Backend &amp; API Engineering</span>
+                  <span class="acc-badge">FULL-STACK</span>
+                </div>
+                <span class="acc-sub">Python Flask/FastAPI, REST APIs, JWT RBAC security, SQLite/PostgreSQL, and Docker containers.</span>
+              </div>
+            </div>
+            <div class="acc-right">
+              <span class="acc-action-pill">Architecture</span>
+              <span class="acc-plus">+</span>
+            </div>
+          </button>
+          <div class="acc-body">
+            <p>Built production-grade security applications including <strong>HostelFix</strong> (QR cryptographic gate pass + YOLO/OpenCV CCTV detection) and multi-module Flask/Docker platforms backed by comprehensive Pytest suites.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. CYBER SKILLS & MY TOOLKIT (Matching Video 0:16-0:17)
+         ======================================================================= -->
+    <section class="section-block" id="skills">
+      <div class="sec-head-center reveal">
+        <span class="sec-eyebrow">TECHNICAL ARSENAL</span>
+        <h2 class="sec-title">CYBER SKILLS<span class="text-red">.</span></h2>
+        <div class="red-underline"></div>
+      </div>
+
+      <!-- 2-Column 8-Card Grid with Animated Red Progress Bars (Exact Match Video 0:17) -->
+      <div class="skills-grid">
+        <div class="skill-card reveal" data-level="92">
+          <div class="skill-top">
+            <div>
+              <div class="skill-name">SOC Operations &amp; SIEM</div>
+              <div class="skill-sub">Wazuh, Splunk, Event Correlation, MITRE ATT&amp;CK</div>
+            </div>
+            <span class="skill-badge">92%</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+        </div>
+
+        <div class="skill-card reveal" data-level="90">
+          <div class="skill-top">
+            <div>
+              <div class="skill-name">Web App Pentesting (VAPT)</div>
+              <div class="skill-sub">OWASP Top 10, Burp Suite Pro, SQLi, XSS, IDOR</div>
+            </div>
+            <span class="skill-badge">90%</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+        </div>
+
+        <div class="skill-card reveal" data-level="88">
+          <div class="skill-top">
+            <div>
+              <div class="skill-name">Python &amp; Security Scripting</div>
+              <div class="skill-sub">Automation, Scapy, Sockets, Flask, FastAPI</div>
+            </div>
+            <span class="skill-badge">88%</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+        </div>
+
+        <div class="skill-card reveal" data-level="88">
+          <div class="skill-top">
+            <div>
+              <div class="skill-name">Network &amp; Packet Forensics</div>
+              <div class="skill-sub">Wireshark, Nmap, tcpdump, Protocol Dissection</div>
+            </div>
+            <span class="skill-badge">88%</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+        </div>
+
+        <div class="skill-card reveal" data-level="85">
+          <div class="skill-top">
+            <div>
+              <div class="skill-name">Digital Forensics &amp; DFIR</div>
+              <div class="skill-sub">Autopsy, Log Triage, Memory &amp; IoC Analysis</div>
+            </div>
+            <span class="skill-badge">85%</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+        </div>
+
+        <div class="skill-card reveal" data-level="86">
+          <div class="skill-top">
+            <div>
+              <div class="skill-name">AI &amp; LLM Security</div>
+              <div class="skill-sub">CLLMSE, Prompt Defense, Explainable ML NIDS</div>
+            </div>
+            <span class="skill-badge">86%</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+        </div>
+
+        <div class="skill-card reveal" data-level="87">
+          <div class="skill-top">
+            <div>
+              <div class="skill-name">Linux &amp; Systems Hardening</div>
+              <div class="skill-sub">Kali Linux, Ubuntu, Bash, iptables, Docker</div>
+            </div>
+            <span class="skill-badge">87%</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+        </div>
+
+        <div class="skill-card reveal" data-level="68">
+          <div class="skill-top">
+            <div>
+              <div class="skill-name">Java (Basics) &amp; Databases</div>
+              <div class="skill-sub">Core Java OOP Basics, SQL, PostgreSQL, SQLite</div>
+            </div>
+            <span class="skill-badge">BASICS / SQL</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+        </div>
+      </div>
+
+      <!-- MY TOOLKIT (Dual Marquee Pill Rows — Video 0:17) -->
+      <div class="toolkit-block reveal">
+        <div class="toolkit-head">
+          <span class="sec-eyebrow">PLATFORMS &amp; TOOLS</span>
+          <h3 class="toolkit-title">MY TOOLKIT<span class="text-red">.</span></h3>
+        </div>
+
+        <div class="marquee-wrap">
+          <div class="marquee-track track-left">
+            <span class="tool-chip"><i class="t-dot red"></i>Wazuh SIEM</span>
+            <span class="tool-chip"><i class="t-dot green"></i>Splunk</span>
+            <span class="tool-chip"><i class="t-dot orange"></i>Burp Suite</span>
+            <span class="tool-chip"><i class="t-dot blue"></i>Wireshark</span>
+            <span class="tool-chip"><i class="t-dot cyan"></i>Nmap</span>
+            <span class="tool-chip"><i class="t-dot purple"></i>Kali Linux</span>
+            <span class="tool-chip"><i class="t-dot yellow"></i>Python 3.12</span>
+            <span class="tool-chip"><i class="t-dot amber"></i>Java (Basics)</span>
+            <span class="tool-chip"><i class="t-dot red"></i>MITRE ATT&amp;CK</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="tool-chip"><i class="t-dot red"></i>Wazuh SIEM</span>
+            <span class="tool-chip"><i class="t-dot green"></i>Splunk</span>
+            <span class="tool-chip"><i class="t-dot orange"></i>Burp Suite</span>
+            <span class="tool-chip"><i class="t-dot blue"></i>Wireshark</span>
+            <span class="tool-chip"><i class="t-dot cyan"></i>Nmap</span>
+            <span class="tool-chip"><i class="t-dot purple"></i>Kali Linux</span>
+            <span class="tool-chip"><i class="t-dot yellow"></i>Python 3.12</span>
+            <span class="tool-chip"><i class="t-dot amber"></i>Java (Basics)</span>
+            <span class="tool-chip"><i class="t-dot red"></i>MITRE ATT&amp;CK</span>
+          </div>
+        </div>
+
+        <div class="marquee-wrap">
+          <div class="marquee-track track-right">
+            <span class="tool-chip"><i class="t-dot cyan"></i>Scapy</span>
+            <span class="tool-chip"><i class="t-dot red"></i>Metasploit</span>
+            <span class="tool-chip"><i class="t-dot amber"></i>Autopsy DFIR</span>
+            <span class="tool-chip"><i class="t-dot orange"></i>Ghidra</span>
+            <span class="tool-chip"><i class="t-dot blue"></i>Docker</span>
+            <span class="tool-chip"><i class="t-dot green"></i>Flask &amp; FastAPI</span>
+            <span class="tool-chip"><i class="t-dot purple"></i>PostgreSQL</span>
+            <span class="tool-chip"><i class="t-dot yellow"></i>Bash &amp; Git</span>
+            <span class="tool-chip"><i class="t-dot red"></i>OpenCV / YOLO</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="tool-chip"><i class="t-dot cyan"></i>Scapy</span>
+            <span class="tool-chip"><i class="t-dot red"></i>Metasploit</span>
+            <span class="tool-chip"><i class="t-dot amber"></i>Autopsy DFIR</span>
+            <span class="tool-chip"><i class="t-dot orange"></i>Ghidra</span>
+            <span class="tool-chip"><i class="t-dot blue"></i>Docker</span>
+            <span class="tool-chip"><i class="t-dot green"></i>Flask &amp; FastAPI</span>
+            <span class="tool-chip"><i class="t-dot purple"></i>PostgreSQL</span>
+            <span class="tool-chip"><i class="t-dot yellow"></i>Bash &amp; Git</span>
+            <span class="tool-chip"><i class="t-dot red"></i>OpenCV / YOLO</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. CTF HONORS & VERIFIED CREDENTIALS (Dark Crimson Theme + Real Photos)
+         ======================================================================= -->
+    <section class="section-block" id="honors">
+      <div class="sec-head-center reveal">
+        <span class="sec-eyebrow">TEAM BITBR34KERS &bull; TOURNAMENTS &amp; CERTS</span>
+        <h2 class="sec-title">HONORS &amp; CERTS<span class="text-red">.</span></h2>
+        <div class="red-underline"></div>
+      </div>
+
+      <!-- Featured Podium CTF Highlights (4 Cards) -->
+      <div class="honors-featured-grid">
+        <div class="honor-card reveal" data-lightbox-img="mirage_1st_scoreboard.jpg" data-lightbox-title="Mirage CTF 2.0 — Rank #1 Champion (9,108 pts, 53 solves)">
+          <div class="honor-media">
+            <img src="mirage_1st_scoreboard.jpg" alt="Mirage CTF 2.0 Scoreboard" loading="lazy">
+            <span class="honor-rank-pill">🏆 1ST PLACE</span>
+          </div>
+          <div class="honor-body">
+            <h3>Mirage CTF 2.0 &mdash; Amrita Chennai</h3>
+            <p>16-hour Hackathon &amp; CTF. Led BitBr34kers to <strong>Rank #1</strong> with <strong>9,108 points</strong> and 53 challenge solves.</p>
+            <span class="honor-inspect">Inspect Scoreboard ↗</span>
+          </div>
+        </div>
+
+        <div class="honor-card reveal" data-lightbox-img="aura_ctf_win.png" data-lightbox-title="AURA CTF — 1st Place & Cybersecurity Internship Award">
+          <div class="honor-media">
+            <img src="aura_ctf_win.png" alt="AURA CTF Award Ceremony" loading="lazy">
+            <span class="honor-rank-pill">🏆 1ST + INTERNSHIP</span>
+          </div>
+          <div class="honor-body">
+            <h3>AURA CTF &mdash; Mahendra Engg College</h3>
+            <p>Championed intense 6-hour CTF sprint, securing 1st Place and an exclusive Cybersecurity Internship offer.</p>
+            <span class="honor-inspect">Inspect Award Photo ↗</span>
+          </div>
+        </div>
+
+        <div class="honor-card reveal" data-lightbox-img="hackers_gambit.jpg" data-lightbox-title="Hackers Gambit — Top 10 Qualifier & 24h Offline Grand Finale">
+          <div class="honor-media">
+            <img src="hackers_gambit.jpg" alt="Hackers Gambit Scoreboard" loading="lazy">
+            <span class="honor-rank-pill">🎯 TOP 10 FINALE</span>
+          </div>
+          <div class="honor-body">
+            <h3>Hackers Gambit &mdash; Offline Grand Finale</h3>
+            <p>Rank #10 in 48h qualifiers (<strong>34,050 pts</strong>, 64 solves). Selected among Top 15 teams for 24h Offline Finale in Maharashtra.</p>
+            <span class="honor-inspect">Inspect Scoreboard ↗</span>
+          </div>
+        </div>
+
+        <div class="honor-card reveal" data-lightbox-img="sn1ph3rs_top6_banner.jpg" data-lightbox-title="$N1PH3RS 3.0 / Exorcists x TamilCTF — Top 6th Place (2,428 pts)">
+          <div class="honor-media">
+            <img src="sn1ph3rs_top6_banner.jpg" alt="$N1PH3RS 3.0 Top 6th Place" loading="lazy">
+            <span class="honor-rank-pill">🎖️ TOP 6 + INTERNSHIP</span>
+          </div>
+          <div class="honor-body">
+            <h3>$N1PH3RS 3.0 &bull; Exorcists &times; TamilCTF</h3>
+            <p>Top 6th Place at St. Joseph's College (2,428 pts) across Web, Crypto, Pwn, and OSINT; won internship opportunities.</p>
+            <span class="honor-inspect">Inspect Honor Banner ↗</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Achievements Strip -->
+      <div class="achievements-strip reveal">
+        <div class="ach-chip"><span class="ach-rank">RANK #6 GLOBAL</span><strong>CSS CTF 2026 (Sydney)</strong> &bull; 799 Teams, 40-hr sprint, 2,066 pts</div>
+        <div class="ach-chip"><span class="ach-rank">RANK #6 INTL</span><strong>Mirage CTF International</strong> &bull; Won K7 Academy Internship &amp; Vouchers</div>
+        <div class="ach-chip"><span class="ach-rank">SOLO WINNER</span><strong>GoPwnIt CTF</strong> &bull; n8n Cloud Subscription &amp; Thunder Cipher Award</div>
+        <div class="ach-chip"><span class="ach-rank">1ST PLACE</span><strong>Sri Shakthi Intra-College CTF</strong> &bull; Whole College Champion</div>
+        <div class="ach-chip"><span class="ach-rank">2ND PRIZE</span><strong>SUSTAINVERSE 2K26</strong> &bull; 24-hr Hackathon, DMI College Chennai</div>
+        <div class="ach-chip"><span class="ach-rank">4TH PLACE</span><strong>Dooms CTF</strong> &bull; Jerusalem College (Inaugural CTF)</div>
+        <div class="ach-chip"><span class="ach-rank">#70 / 1253</span><strong>z0d1ak CTF Qualifiers</strong> &bull; Global International Field</div>
+      </div>
+
+      <!-- Verified Certifications Filter & Gallery -->
+      <div class="certs-panel reveal">
+        <div class="certs-bar">
+          <div class="cert-tabs" id="certTabs">
+            <button class="cert-tab active" data-filter="all">All Credentials (24)</button>
+            <button class="cert-tab" data-filter="ctf">CTFs &amp; Scoreboards</button>
+            <button class="cert-tab" data-filter="internship">Internships</button>
+            <button class="cert-tab" data-filter="course">Courses &amp; Papers</button>
+          </div>
+          <input type="text" id="certSearchInput" class="cert-search" placeholder="Search certificates...">
+        </div>
+
+        <div class="certs-grid" id="certGrid">
+          <div class="cert-card" data-cat="ctf" data-lightbox-img="mirage_1st_scoreboard.jpg" data-lightbox-title="Mirage CTF 2.0 — Rank #1 Scoreboard"><img src="mirage_1st_scoreboard.jpg" alt="Mirage CTF" loading="lazy"><div class="cert-info"><span class="c-tag">CTF #1</span><h4>Mirage CTF 2.0 Winner</h4><small>Amrita Chennai &bull; 9,108 pts</small></div></div>
+          <div class="cert-card" data-cat="ctf internship" data-lightbox-img="aura_ctf_win.png" data-lightbox-title="AURA CTF — 1st Place & Internship"><img src="aura_ctf_win.png" alt="AURA CTF" loading="lazy"><div class="cert-info"><span class="c-tag">CTF + INTERN</span><h4>AURA CTF Champion</h4><small>Mahendra Engg College</small></div></div>
+          <div class="cert-card" data-cat="ctf" data-lightbox-img="hackers_gambit.jpg" data-lightbox-title="Hackers Gambit — Top 10 Offline Qualifier"><img src="hackers_gambit.jpg" alt="Hackers Gambit" loading="lazy"><div class="cert-info"><span class="c-tag">FINALE</span><h4>Hackers Gambit Top 10</h4><small>34,050 pts &bull; Maharashtra</small></div></div>
+          <div class="cert-card" data-cat="ctf internship" data-lightbox-img="sn1ph3rs_top6_banner.jpg" data-lightbox-title="$N1PH3RS 3.0 Top 6th Place Banner"><img src="sn1ph3rs_top6_banner.jpg" alt="SN1PH3RS 3.0" loading="lazy"><div class="cert-info"><span class="c-tag">TOP 6</span><h4>$N1PH3RS 3.0 &bull; TamilCTF</h4><small>St. Joseph's &bull; Internship</small></div></div>
+          <div class="cert-card" data-cat="ctf" data-lightbox-img="mirage_intl_1.jpg" data-lightbox-title="Mirage CTF International Scoreboard (K7 Academy)"><img src="mirage_intl_1.jpg" alt="Mirage International" loading="lazy"><div class="cert-info"><span class="c-tag">INTL #6</span><h4>Mirage International CTF</h4><small>K7 Academy Internship Won</small></div></div>
+          <div class="cert-card" data-cat="ctf" data-lightbox-img="gopwnit_ctf.jpg" data-lightbox-title="GoPwnIt CTF — Solo Championship"><img src="gopwnit_ctf.jpg" alt="GoPwnIt CTF" loading="lazy"><div class="cert-info"><span class="c-tag">SOLO WIN</span><h4>GoPwnIt Solo CTF</h4><small>n8n + Thunder Cipher</small></div></div>
+          <div class="cert-card" data-cat="ctf" data-lightbox-img="dooms_ctf_cert.jpg" data-lightbox-title="Dooms CTF Certificate — Jerusalem College"><img src="dooms_ctf_cert.jpg" alt="Dooms CTF" loading="lazy"><div class="cert-info"><span class="c-tag">4TH PLACE</span><h4>Dooms CTF Certificate</h4><small>Jerusalem College</small></div></div>
+          <div class="cert-card" data-cat="ctf" data-lightbox-img="mirage_1st_graph.jpg" data-lightbox-title="Mirage CTF 2.0 Score Progression Graph"><img src="mirage_1st_graph.jpg" alt="Mirage Score Graph" loading="lazy"><div class="cert-info"><span class="c-tag">SCORE GRAPH</span><h4>Mirage Progression Graph</h4><small>BitBr34kers #1 Lead</small></div></div>
+          <div class="cert-card" data-cat="ctf" data-lightbox-img="mirage_hackathon_hall.jpg" data-lightbox-title="Mirage 16-Hour Hackathon Arena"><img src="mirage_hackathon_hall.jpg" alt="Mirage Arena" loading="lazy"><div class="cert-info"><span class="c-tag">ARENA</span><h4>Mirage 16h Live Arena</h4><small>Amrita Vishwa Vidyapeetham</small></div></div>
+          <div class="cert-card" data-cat="ctf" data-lightbox-img="mirage_intl_2.jpg" data-lightbox-title="Team BitBr34kers Lab Arena Photo"><img src="mirage_intl_2.jpg" alt="Team BitBr34kers" loading="lazy"><div class="cert-info"><span class="c-tag">TEAM</span><h4>Team BitBr34kers Arena</h4><small>CTF Lab Squad</small></div></div>
+          <div class="cert-card" data-cat="ctf" data-lightbox-img="sn1ph3rs_id_badge.jpg" data-lightbox-title="$N1PH3RS 3.0 Official Participant Badge"><img src="sn1ph3rs_id_badge.jpg" alt="Participant Badge" loading="lazy"><div class="cert-info"><span class="c-tag">BADGE</span><h4>$N1PH3RS 3.0 ID Badge</h4><small>Jeevi Raj V</small></div></div>
+          <div class="cert-card" data-cat="ctf" data-lightbox-img="sn1ph3rs_team_photo.jpg" data-lightbox-title="BitBr34kers Team at St. Joseph's College"><img src="sn1ph3rs_team_photo.jpg" alt="Team Event Photo" loading="lazy"><div class="cert-info"><span class="c-tag">EVENT</span><h4>St. Joseph's CTF Team</h4><small>Team BitBr34kers</small></div></div>
+          <div class="cert-card" data-cat="course" data-lightbox-img="certs/cert_15.jpg" data-lightbox-title="IJRES Vol. 16 Issue 2 — Phishing Detection Research Paper"><img src="certs/cert_15.jpg" alt="IJRES Publication" loading="lazy"><div class="cert-info"><span class="c-tag">RESEARCH</span><h4>CyberGuard AI Paper</h4><small>IJRES Vol. 16 Issue 2</small></div></div>
+          <div class="cert-card" data-cat="internship" data-lightbox-img="certs/cert_12.jpg" data-lightbox-title="Cyber Guard CMS Penetration Testing — BCBuzz"><img src="certs/cert_12.jpg" alt="BCBuzz" loading="lazy"><div class="cert-info"><span class="c-tag">INTERNSHIP</span><h4>BCBuzz CMS Pentesting</h4><small>Feb – Apr 2026</small></div></div>
+          <div class="cert-card" data-cat="internship" data-lightbox-img="certs/cert_11.jpg" data-lightbox-title="Cyber Security Internship (Outstanding) — Prodigy InfoTech"><img src="certs/cert_11.jpg" alt="Prodigy InfoTech" loading="lazy"><div class="cert-info"><span class="c-tag">INTERNSHIP</span><h4>Prodigy InfoTech</h4><small>Outstanding Remarks</small></div></div>
+          <div class="cert-card" data-cat="internship" data-lightbox-img="certs/cert_8.jpg" data-lightbox-title="Cyber Security Internship — SkillCraft Technology"><img src="certs/cert_8.jpg" alt="SkillCraft" loading="lazy"><div class="cert-info"><span class="c-tag">INTERNSHIP</span><h4>SkillCraft Technology</h4><small>Jun – Jul 2026</small></div></div>
+          <div class="cert-card" data-cat="course" data-lightbox-img="certs/cert_7.jpg" data-lightbox-title="API Pentesting & Bug Bounty 101 — CappricioSec"><img src="certs/cert_7.jpg" alt="API Pentesting" loading="lazy"><div class="cert-info"><span class="c-tag">COURSE</span><h4>API Pentesting &amp; Bounty</h4><small>CappricioSec University</small></div></div>
+          <div class="cert-card" data-cat="course" data-lightbox-img="certs/cert_3.jpg" data-lightbox-title="Social Engineering & Ethical Hacking — CappricioSec"><img src="certs/cert_3.jpg" alt="Social Engineering" loading="lazy"><div class="cert-info"><span class="c-tag">COURSE</span><h4>Social Engineering</h4><small>CappricioSec University</small></div></div>
+          <div class="cert-card" data-cat="course" data-lightbox-img="certs/cert_5.jpg" data-lightbox-title="Networking Basics — Cisco Networking Academy"><img src="certs/cert_5.jpg" alt="Cisco Networking" loading="lazy"><div class="cert-info"><span class="c-tag">CISCO</span><h4>Networking Basics</h4><small>Cisco Academy</small></div></div>
+          <div class="cert-card" data-cat="course" data-lightbox-img="certs/cert_17.jpg" data-lightbox-title="Introduction to Cybersecurity — Cisco"><img src="certs/cert_17.jpg" alt="Cisco Cyber" loading="lazy"><div class="cert-info"><span class="c-tag">CISCO</span><h4>Intro to Cybersecurity</h4><small>Cisco Academy</small></div></div>
+          <div class="cert-card" data-cat="course" data-lightbox-img="certs/cert_14.jpg" data-lightbox-title="OWASP Coimbatore Chapter Meetup"><img src="certs/cert_14.jpg" alt="OWASP Meetup" loading="lazy"><div class="cert-info"><span class="c-tag">OWASP</span><h4>OWASP Chapter Meetup</h4><small>Kumaraguru College</small></div></div>
+          <div class="cert-card" data-cat="course" data-lightbox-img="certs/cert_4.jpg" data-lightbox-title="Career Essentials in Data Analysis — Microsoft & LinkedIn"><img src="certs/cert_4.jpg" alt="Microsoft Data" loading="lazy"><div class="cert-info"><span class="c-tag">MICROSOFT</span><h4>Data Analysis Essentials</h4><small>Microsoft &amp; LinkedIn</small></div></div>
+          <div class="cert-card" data-cat="ctf" data-lightbox-img="certs/cert_10.jpg" data-lightbox-title="UNI6CTF 1.0 National Competition (Rank 36)"><img src="certs/cert_10.jpg" alt="UNI6CTF" loading="lazy"><div class="cert-info"><span class="c-tag">CTF</span><h4>UNI6CTF 1.0 National</h4><small>Rank 36 &bull; 3,220 pts</small></div></div>
+          <div class="cert-card" data-cat="ctf" data-lightbox-img="certs/cert_6.jpg" data-lightbox-title="THJCC CTF 2026 Taiwan"><img src="certs/cert_6.jpg" alt="THJCC CTF" loading="lazy"><div class="cert-info"><span class="c-tag">CTF</span><h4>THJCC CTF 2026</h4><small>Taiwan International</small></div></div>
+          <div class="cert-card" data-cat="ctf" data-lightbox-img="certs/cert_9.jpg" data-lightbox-title="BroncoCTF 2026 — Santa Clara University"><img src="certs/cert_9.jpg" alt="BroncoCTF" loading="lazy"><div class="cert-info"><span class="c-tag">CTF</span><h4>BroncoCTF 2026</h4><small>Santa Clara University</small></div></div>
+          <div class="cert-card" data-cat="ctf" data-lightbox-img="certs/cert_13.jpg" data-lightbox-title="CREST CTF 2026 — Pimpri Chinchwad University"><img src="certs/cert_13.jpg" alt="CREST CTF" loading="lazy"><div class="cert-info"><span class="c-tag">CTF</span><h4>CREST CTF 2026</h4><small>8-Hour Challenge</small></div></div>
+          <div class="cert-card" data-cat="ctf" data-lightbox-img="certs/cert_2.jpg" data-lightbox-title="UNI6CTF 1.0 Capture The Flag"><img src="certs/cert_2.jpg" alt="UNI6CTF" loading="lazy"><div class="cert-info"><span class="c-tag">CTF</span><h4>UNI6CTF Certificate</h4><small>BitBr34kers</small></div></div>
+          <div class="cert-card" data-cat="course" data-lightbox-img="certs/cert_1.jpg" data-lightbox-title="Building Secure & Scalable Systems"><img src="certs/cert_1.jpg" alt="Secure Systems" loading="lazy"><div class="cert-info"><span class="c-tag">WEBINAR</span><h4>Secure &amp; Scalable Systems</h4><small>SecForgTek Solutions</small></div></div>
+          <div class="cert-card" data-cat="course" data-lightbox-img="certs/cert_16.jpg" data-lightbox-title="Career Guidance Webinar — IIT Hyderabad E-Cell"><img src="certs/cert_16.jpg" alt="IIT Hyderabad" loading="lazy"><div class="cert-info"><span class="c-tag">WEBINAR</span><h4>IIT Hyderabad Webinar</h4><small>Skilldunia &times; E-Cell</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. CONTACT SECTION (Matching Video 0:18)
+         ======================================================================= -->
+    <section class="section-block" id="contact">
+      <div class="sec-head-center reveal">
+        <span class="sec-eyebrow">LET'S CONNECT</span>
+        <h2 class="sec-title">CONTACT<span class="text-red">.</span></h2>
+        <div class="red-underline"></div>
+      </div>
+
+      <div class="contact-stack reveal">
+        <!-- Quick Bar 1: Phone / WhatsApp -->
+        <div class="contact-quick-bar">
+          <div class="quick-left">
+            <span class="quick-icon green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <div>
+              <span class="quick-label">DIRECT PHONE / WHATSAPP</span>
+              <a href="tel:+918524087686" class="quick-val">+91 85240 87686</a>
+            </div>
+          </div>
+          <button class="quick-copy-btn" data-copy="+918524087686" type="button">Copy</button>
+        </div>
+
+        <!-- Quick Bar 2: Email & Socials -->
+        <div class="contact-quick-bar">
+          <div class="quick-left">
+            <span class="quick-icon red">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <div>
+              <span class="quick-label">EMAIL &amp; PROFILES</span>
+              <a href="mailto:jeevicyber28@gmail.com" class="quick-val">jeevicyber28@gmail.com</a>
+            </div>
+          </div>
+          <div class="quick-social-links">
+            <a href="https://github.com/jeevicyber28" target="_blank" rel="noopener" class="mini-social">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/jeevi-raj-3bb912338/" target="_blank" rel="noopener" class="mini-social">LinkedIn ↗</a>
+            <button class="quick-copy-btn" data-copy="jeevicyber28@gmail.com" type="button">Copy</button>
+          </div>
+        </div>
+
+        <!-- Dark Glass Contact Form Card -->
+        <form class="contact-form-card" id="contactForm">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="cName">YOUR NAME</label>
+              <input type="text" id="cName" placeholder="Recruiter / Team Name" required>
+            </div>
+            <div class="form-group">
+              <label for="cEmail">YOUR EMAIL</label>
+              <input type="email" id="cEmail" placeholder="name@company.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cMsg">SECURITY ROLE / MESSAGE</label>
+            <textarea id="cMsg" rows="4" placeholder="Tell me about the SOC, Penetration Testing, or Security Engineering opportunity..." required></textarea>
+          </div>
+          <div class="form-submit-wrap">
+            <button type="submit" class="btn-send-msg">SEND MESSAGE</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       FOOTER BAR (Matching Video 0:18 Bottom)
+       ========================================================================= -->
+  <footer class="footer-bar">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="brand-pill small">
+          <span class="brand-badge">J</span>
+          <span class="brand-name">JEEVIRAJ<span class="dot">.</span>V</span>
+        </div>
+        <p class="footer-copy">&copy; 2026 Jeeviraj V &bull; B.E. Cyber Security &bull; Coimbatore, Tamil Nadu</p>
+      </div>
+      <div class="footer-nav">
+        <a href="#home">HOME</a>
+        <a href="#work">PROJECTS</a>
+        <a href="#about">ABOUT</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#contact">CONTACT</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       PROJECT DETAILS MODAL & CERTIFICATE LIGHTBOX MODAL
+       ========================================================================= -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeProjectModal" type="button">✕</button>
+      <span class="modal-eyebrow" id="pmTag">CYBERSECURITY PROJECT</span>
+      <h3 class="modal-title" id="pmTitle">Project Title</h3>
+      <p class="modal-desc" id="pmDesc"></p>
+      <ul class="modal-bullets" id="pmBullets"></ul>
+      <div class="modal-tech" id="pmTech"></div>
+      <div class="modal-actions" id="pmActions"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="lightboxModal">
+    <div class="lightbox-card">
+      <div class="lightbox-top">
+        <span id="lightboxTitle">Credential Preview</span>
+        <button class="modal-close inline" id="closeLightbox" type="button">✕</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img src="" alt="Credential Preview" id="lightboxImg">
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
