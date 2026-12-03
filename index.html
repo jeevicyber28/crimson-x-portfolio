@@ -17,27 +17,33 @@
 <body>
 
   <!-- =========================================================================
-       CINEMATIC PRELOADER (Matching Video 0:00)
+       CINEMATIC GLITCH-SLICE PRELOADER (Top-left counter + Bottom-center tagline)
        ========================================================================= -->
   <div class="preloader" id="preloader">
     <div class="preloader-counter" id="preloaderCounter">00</div>
-    <div class="preloader-center">
+    <div class="preloader-slices" aria-hidden="true">
+      <div class="glitch-slice s1"></div>
+      <div class="glitch-slice s2"></div>
+      <div class="glitch-slice s3"></div>
+      <div class="glitch-slice s4"></div>
+      <div class="glitch-slice s5"></div>
+    </div>
+    <div class="preloader-bottom-center">
       <div class="preloader-line"></div>
-      <p class="preloader-tagline">EVERY PACKET TELLS A STORY</p>
-      <span class="preloader-sub">INITIALIZING SECURITY TELEMETRY...</span>
+      <p class="preloader-tagline">EVERY PACKET TELLS A STORY &bull; CYBER DEFENSE IN 3D</p>
     </div>
     <button class="preloader-skip" id="preloaderSkip" type="button">SKIP INTRO →</button>
   </div>
 
   <!-- =========================================================================
-       AMBIENT DARK CRIMSON BACKGROUND & PARTICLE CANVAS
+       THREE.JS 3D WEBGL SCENE + AMBIENT CRIMSON BACKDROP
        ========================================================================= -->
   <div class="ambient-bg" aria-hidden="true">
+    <canvas id="threeBg"></canvas>
     <div class="glow-orb orb-top-left"></div>
     <div class="glow-orb orb-mid-right"></div>
     <div class="glow-orb orb-bottom-left"></div>
     <div class="vignette-overlay"></div>
-    <canvas id="emberCanvas"></canvas>
   </div>
 
   <!-- =========================================================================
@@ -834,6 +840,7 @@
   <!-- Toast -->
   <div class="toast" id="toast">Copied to clipboard!</div>
 
+  <script src="vendor/three.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

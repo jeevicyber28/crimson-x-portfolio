@@ -48,19 +48,25 @@ body {
 }
 
 /* ==========================================================================
-   PRELOADER (Video 0:00)
+   CINEMATIC GLITCH-SLICE PRELOADER (Top-left counter + Bottom-center tagline)
    ========================================================================== */
 .preloader {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #040101;
-  background-image: radial-gradient(circle at 50% 50%, #160405 0%, #040101 75%);
+  background: #030101;
+  background-image: radial-gradient(circle at 50% 45%, #160405 0%, #030101 75%);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
-  transition: opacity 0.45s ease, visibility 0.45s;
+  padding-bottom: 48px;
+  overflow: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+.preloader.glitching {
+  animation: preloaderFlash 0.42s steps(2, end);
 }
 
 .preloader.done {
@@ -69,51 +75,94 @@ body {
   pointer-events: none;
 }
 
+@keyframes preloaderFlash {
+  0%   { filter: contrast(1.1); }
+  35%  { filter: hue-rotate(-14deg) contrast(1.8) brightness(1.3); transform: translateX(-6px); }
+  70%  { filter: contrast(1.4); transform: translateX(8px) skewX(-2deg); }
+  100% { filter: none; transform: none; }
+}
+
+.preloader-slices {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+}
+
+.preloader.glitching .preloader-slices {
+  opacity: 1;
+}
+
+.glitch-slice {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 20%;
+  background: linear-gradient(90deg, rgba(255,40,60,0.28), rgba(0,255,255,0.12), rgba(10,2,2,0.92));
+  border-top: 1px solid rgba(255, 46, 67, 0.7);
+}
+
+.glitch-slice.s1 { top: 0%;   animation: sliceL 0.42s ease forwards; }
+.glitch-slice.s2 { top: 20%;  animation: sliceR 0.42s ease forwards; }
+.glitch-slice.s3 { top: 40%;  animation: sliceL 0.42s 0.04s ease forwards; }
+.glitch-slice.s4 { top: 60%;  animation: sliceR 0.42s 0.04s ease forwards; }
+.glitch-slice.s5 { top: 80%;  animation: sliceL 0.42s 0.08s ease forwards; }
+
+@keyframes sliceL {
+  0%   { transform: translateX(0); opacity: 0.9; }
+  45%  { transform: translateX(-45px); opacity: 1; }
+  100% { transform: translateX(-110%); opacity: 0; }
+}
+
+@keyframes sliceR {
+  0%   { transform: translateX(0); opacity: 0.9; }
+  45%  { transform: translateX(45px); opacity: 1; }
+  100% { transform: translateX(110%); opacity: 0; }
+}
+
 .preloader-counter {
   position: absolute;
   top: 28px;
   left: 36px;
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-size: clamp(3rem, 5.6vw, 4.8rem);
   font-weight: 700;
   color: #ffffff;
   letter-spacing: 2px;
   line-height: 1;
+  text-shadow: 0 0 24px rgba(255, 46, 67, 0.45);
 }
 
-.preloader-center {
+.preloader-bottom-center {
+  position: relative;
+  z-index: 3;
   text-align: center;
   padding: 0 20px;
 }
 
 .preloader-line {
-  width: 56px;
+  width: 52px;
   height: 2px;
   background: var(--red-bright);
-  margin: 0 auto 18px;
+  margin: 0 auto 14px;
   box-shadow: 0 0 14px var(--red-bright);
 }
 
 .preloader-tagline {
-  font-family: var(--font-display);
-  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
-  letter-spacing: 4px;
-  color: #ffffff;
-  margin: 0 0 6px;
-  text-transform: uppercase;
-}
-
-.preloader-sub {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--red-bright);
-  letter-spacing: 2px;
+  font-size: clamp(0.72rem, 1.3vw, 0.88rem);
+  letter-spacing: 4px;
+  color: #e4e4e7;
+  margin: 0;
+  text-transform: uppercase;
 }
 
 .preloader-skip {
   position: absolute;
-  bottom: 28px;
+  bottom: 34px;
   right: 34px;
+  z-index: 4;
   background: rgba(255,255,255,0.06);
   border: 1px solid rgba(255,255,255,0.14);
   color: #d4d4d8;
@@ -131,7 +180,7 @@ body {
 }
 
 /* ==========================================================================
-   AMBIENT CRIMSON BACKGROUND + CANVAS PARTICLES
+   THREE.JS 3D WEBGL SCENE + AMBIENT CRIMSON BACKGROUND
    ========================================================================== */
 .ambient-bg {
   position: fixed;
@@ -139,6 +188,14 @@ body {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+}
+
+#threeBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .glow-orb {
@@ -422,24 +479,54 @@ body {
 }
 
 /* ==========================================================================
-   1. HERO SHATTERED-X GLASS PANEL (Matching Video 0:01-0:04)
+   1. HERO 3D SHATTERED-X GLASS PANEL (True 3D Preserve-3D Depth)
    ========================================================================== */
 .hero-section {
   padding-top: 10px;
+  perspective: 1400px;
 }
 
 .hero-panel {
   position: relative;
   min-height: 520px;
   border-radius: 24px;
-  background: linear-gradient(135deg, #0b0404 0%, #140406 55%, #070202 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), inset 0 0 80px rgba(220, 38, 38, 0.14);
+  background: linear-gradient(135deg, rgba(11, 4, 4, 0.88) 0%, rgba(20, 4, 6, 0.82) 55%, rgba(7, 2, 2, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), inset 0 0 80px rgba(220, 38, 38, 0.16);
   overflow: hidden;
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
   align-items: center;
   padding: 46px 52px;
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.hero-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(480px circle at var(--mx, 65%) var(--my, 45%), rgba(255, 42, 64, 0.14), transparent 65%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-left {
+  position: relative;
+  z-index: 4;
+  max-width: 530px;
+  transform: translateZ(42px);
+}
+
+.hero-right {
+  position: relative;
+  z-index: 3;
+  height: 440px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  transform: translateZ(65px);
 }
 
 .hero-bg-fx {
@@ -493,12 +580,7 @@ body {
   width: 100%;
   height: 100%;
   transition: transform 0.2s ease-out;
-}
-
-.hero-left {
-  position: relative;
-  z-index: 4;
-  max-width: 530px;
+  transform: translateZ(14px);
 }
 
 .hero-eyebrow {
@@ -617,16 +699,6 @@ body {
   border-color: var(--red-bright);
 }
 
-/* Right Portrait Cutout Inside X Frame */
-.hero-right {
-  position: relative;
-  z-index: 3;
-  height: 440px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-}
-
 .portrait-stage {
   position: relative;
   width: 100%;
@@ -634,6 +706,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: flex-end;
+  transform-style: preserve-3d;
 }
 
 /* Crimson glow aura behind portrait — bright cinematic studio lighting */

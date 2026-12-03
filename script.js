@@ -4,7 +4,7 @@
 
 (() => {
   // ------------------------------------------------------------------------
-  // 1. CINEMATIC PRELOADER (00 -> 100 counter)
+  // 1. CINEMATIC GLITCH-SLICE PRELOADER (00 -> 100 -> Slice Glitch Reveal)
   // ------------------------------------------------------------------------
   const preloader = document.getElementById('preloader');
   const counterEl = document.getElementById('preloaderCounter');
@@ -18,9 +18,12 @@
       preloader.classList.add('done');
       return;
     }
-    if (preloader.classList.contains('done')) return;
-    preloader.classList.add('done');
-    setTimeout(() => { preloader.style.display = 'none'; }, 480);
+    if (preloader.classList.contains('glitching') || preloader.classList.contains('done')) return;
+    preloader.classList.add('glitching');
+    setTimeout(() => {
+      preloader.classList.add('done');
+      setTimeout(() => { preloader.style.display = 'none'; }, 420);
+    }, 380);
   }
 
   if (window.location.hash && window.location.hash !== '#home') {
@@ -32,89 +35,186 @@
         progress = 100;
         counterEl.textContent = '100';
         clearInterval(timer);
-        setTimeout(() => dismissPreloader(false), 160);
+        setTimeout(() => dismissPreloader(false), 140);
       } else {
         counterEl.textContent = String(progress).padStart(2, '0');
       }
     }, 40);
 
     if (skipBtn) skipBtn.addEventListener('click', () => dismissPreloader(false));
-    setTimeout(() => dismissPreloader(false), 1100);
+    setTimeout(() => dismissPreloader(false), 1150);
   }
 
   // ------------------------------------------------------------------------
-  // 2. FLOATING CRIMSON EMBER PARTICLES (Matching Video Background)
+  // 2. THREE.JS 3D WEBGL SCENE (Glowing Embers + 3D Cyber Geometry + Dolly)
   // ------------------------------------------------------------------------
-  const canvas = document.getElementById('emberCanvas');
-  if (canvas) {
-    const ctx = canvas.getContext('2d');
-    let W = (canvas.width = window.innerWidth);
-    let H = (canvas.height = window.innerHeight);
+  const threeCanvas = document.getElementById('threeBg');
+  if (threeCanvas && typeof THREE !== 'undefined') {
+    try {
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x050101, 0.018);
 
-    window.addEventListener('resize', () => {
-      W = canvas.width = window.innerWidth;
-      H = canvas.height = window.innerHeight;
-    });
+      const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 200);
+      camera.position.set(0, 0, 28);
 
-    const count = Math.min(72, Math.floor((W * H) / 22000));
-    const embers = Array.from({ length: count }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 2.4 + 0.6,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: -(Math.random() * 0.45 + 0.12),
-      alpha: Math.random() * 0.65 + 0.15,
-      blur: Math.random() > 0.72
-    }));
+      const renderer = new THREE.WebGLRenderer({ canvas: threeCanvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
 
-    function drawEmbers() {
-      ctx.clearRect(0, 0, W, H);
-      for (const p of embers) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.y < -10) {
-          p.y = H + 10;
-          p.x = Math.random() * W;
-        }
-        if (p.x < -10) p.x = W + 10;
-        if (p.x > W + 10) p.x = -10;
+      // Soft glowing circular ember texture
+      const glowC = document.createElement('canvas');
+      glowC.width = 64; glowC.height = 64;
+      const gCtx = glowC.getContext('2d');
+      const grad = gCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, 'rgba(255, 110, 120, 1)');
+      grad.addColorStop(0.32, 'rgba(239, 35, 60, 0.78)');
+      grad.addColorStop(1, 'rgba(180, 10, 20, 0)');
+      gCtx.fillStyle = grad;
+      gCtx.fillRect(0, 0, 64, 64);
+      const emberTex = new THREE.CanvasTexture(glowC);
 
-        ctx.save();
-        ctx.beginPath();
-        if (p.blur) {
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
-          grad.addColorStop(0, `rgba(255, 40, 55, ${p.alpha})`);
-          grad.addColorStop(1, 'rgba(255, 40, 55, 0)');
-          ctx.fillStyle = grad;
-          ctx.arc(p.x, p.y, p.r * 5, 0, Math.PI * 2);
-        } else {
-          ctx.fillStyle = `rgba(255, 70, 80, ${p.alpha})`;
-          ctx.shadowColor = '#ff2a3c';
-          ctx.shadowBlur = 8;
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        }
-        ctx.fill();
-        ctx.restore();
+      // 1,600 3D Crimson Embers floating in Z depth
+      const pCount = 1600;
+      const pPos = new Float32Array(pCount * 3);
+      const pVel = new Float32Array(pCount);
+      for (let i = 0; i < pCount; i++) {
+        pPos[i * 3] = (Math.random() - 0.5) * 95;
+        pPos[i * 3 + 1] = (Math.random() - 0.5) * 70;
+        pPos[i * 3 + 2] = (Math.random() - 0.5) * 70;
+        pVel[i] = 0.015 + Math.random() * 0.045;
       }
-      requestAnimationFrame(drawEmbers);
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const pMat = new THREE.PointsMaterial({
+        size: 0.9,
+        map: emberTex,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        opacity: 0.85
+      });
+      const particles = new THREE.Points(pGeo, pMat);
+      scene.add(particles);
+
+      // 3D Crimson Wireframe Cyber Polyhedra & Orbital Rings
+      const cyberGroup = new THREE.Group();
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xff2e43, wireframe: true, transparent: true, opacity: 0.12 });
+      const ringMat2 = new THREE.MeshBasicMaterial({ color: 0x9b0f1e, wireframe: true, transparent: true, opacity: 0.16 });
+
+      const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(9.5, 1), ringMat);
+      ico.position.set(12, 2, -16);
+      cyberGroup.add(ico);
+
+      const torus = new THREE.Mesh(new THREE.TorusGeometry(14, 0.25, 8, 64), ringMat2);
+      torus.position.set(-14, -4, -22);
+      torus.rotation.x = 1.1;
+      cyberGroup.add(torus);
+
+      const oct = new THREE.Mesh(new THREE.OctahedronGeometry(5.5, 0), ringMat);
+      oct.position.set(0, -14, -18);
+      cyberGroup.add(oct);
+
+      scene.add(cyberGroup);
+
+      let mouseX = 0, mouseY = 0;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      const clock = new THREE.Clock();
+      function animate3D() {
+        const t = clock.getElapsedTime();
+        const scrollRatio = window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight);
+
+        // Smooth camera dolly & mouse parallax
+        camera.position.x += (mouseX * 2.4 - camera.position.x) * 0.04;
+        camera.position.y += (-mouseY * 1.6 - scrollRatio * 8 - camera.position.y) * 0.04;
+        camera.position.z += (28 - scrollRatio * 9 - camera.position.z) * 0.04;
+        camera.lookAt(0, -scrollRatio * 4, 0);
+
+        // Rotate 3D wireframes
+        ico.rotation.y = t * 0.12;
+        ico.rotation.x = t * 0.07;
+        torus.rotation.z = t * 0.09;
+        oct.rotation.y = -t * 0.18;
+        oct.rotation.z = t * 0.1;
+
+        // Drift 3D embers upward
+        const attr = pGeo.getAttribute('position');
+        for (let i = 0; i < pCount; i++) {
+          let py = attr.getY(i) + pVel[i];
+          if (py > 35) py = -35;
+          attr.setY(i, py);
+        }
+        attr.needsUpdate = true;
+        particles.rotation.y = t * 0.015;
+
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate3D);
+      }
+      animate3D();
+    } catch (err) {
+      console.warn('WebGL fallback:', err);
     }
-    drawEmbers();
   }
 
-  // Subtle Hero X-Beam Mouse Parallax
+  // True 3D Multi-Layer Hero Tilt & Card Specular Tracking
   const heroPanel = document.getElementById('heroPanel');
   const shardSvg = document.querySelector('.shard-x-svg');
-  if (heroPanel && shardSvg) {
+  if (heroPanel) {
     heroPanel.addEventListener('mousemove', (e) => {
       const rect = heroPanel.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      shardSvg.style.transform = `translate(${x * -12}px, ${y * -10}px) scale(1.03)`;
+      const nx = (e.clientX - rect.left) / rect.width;
+      const ny = (e.clientY - rect.top) / rect.height;
+      const rx = (ny - 0.5) * -7;
+      const ry = (nx - 0.5) * 9;
+      heroPanel.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      heroPanel.style.setProperty('--mx', `${nx * 100}%`);
+      heroPanel.style.setProperty('--my', `${ny * 100}%`);
+      if (shardSvg) {
+        shardSvg.style.transform = `translateZ(14px) translate(${(nx - 0.5) * -18}px, ${(ny - 0.5) * -14}px) scale(1.03)`;
+      }
     });
     heroPanel.addEventListener('mouseleave', () => {
-      shardSvg.style.transform = 'translate(0, 0) scale(1)';
+      heroPanel.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      if (shardSvg) shardSvg.style.transform = 'translateZ(14px) translate(0, 0) scale(1)';
     });
   }
+
+  // 3D Tilt for Hanging Portrait Frame & Stat/Honor Cards
+  const hangingStage = document.querySelector('.hanging-stage');
+  if (hangingStage) {
+    hangingStage.addEventListener('mousemove', (e) => {
+      const r = hangingStage.getBoundingClientRect();
+      const rx = ((e.clientY - r.top) / r.height - 0.5) * -14;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 16;
+      hangingStage.style.animationPlayState = 'paused';
+      hangingStage.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    });
+    hangingStage.addEventListener('mouseleave', () => {
+      hangingStage.style.transform = '';
+      hangingStage.style.animationPlayState = 'running';
+    });
+  }
+
+  document.querySelectorAll('.stat-box, .honor-card, .skill-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
 
   // ------------------------------------------------------------------------
   // 3. PROJECTS DATA — 3D CAROUSEL & 6-CARD GRID (Includes CyberSec Toolkit)
