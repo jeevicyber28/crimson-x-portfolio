@@ -12,6 +12,27 @@
   const heroPanelEl = document.getElementById('heroPanel');
   let progress = 0;
   let triggerHero3DEntry = () => {};
+  let startStatCounters = () => {};
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function bindKeyboardActivation(el, handler) {
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handler(e);
+      }
+    });
+  }
 
   if (heroPanelEl && (!window.location.hash || window.location.hash === '#home')) {
     heroPanelEl.classList.add('pre-entry');
@@ -23,6 +44,7 @@
       heroPanelEl.classList.add('entered');
     }
     triggerHero3DEntry();
+    startStatCounters();
   }
 
   function dismissPreloader(instant = false) {
@@ -473,18 +495,18 @@
       card.innerHTML = `
         <div>
           <div class="c-card-top">
-            <span class="c-tag">${proj.tag}</span>
-            <span class="c-num">${proj.num}</span>
+            <span class="c-tag">${escapeHtml(proj.tag)}</span>
+            <span class="c-num">${escapeHtml(proj.num)}</span>
           </div>
-          <h3 class="c-title">${proj.title}</h3>
-          <p class="c-desc">${proj.desc}</p>
+          <h3 class="c-title">${escapeHtml(proj.title)}</h3>
+          <p class="c-desc">${escapeHtml(proj.desc)}</p>
         </div>
         <div class="c-footer">
-          <span class="c-stack">${proj.stack.slice(0, 3).join(' · ')}</span>
+          <span class="c-stack">${escapeHtml(proj.stack.slice(0, 3).join(' · '))}</span>
           <span class="c-open">Inspect Case Study ↗</span>
         </div>
       `;
-      card.addEventListener('click', () => {
+      const activateCard = () => {
         if (hasDragged) return;
         if (idx === currentIdx) {
           openProjectModal(proj);
@@ -492,7 +514,9 @@
           currentIdx = idx;
           updateCarouselPositions();
         }
-      });
+      };
+      card.addEventListener('click', activateCard);
+      bindKeyboardActivation(card, activateCard);
       carouselTrack.appendChild(card);
 
       const dot = document.createElement('button');
@@ -610,23 +634,23 @@
       <div class="proj-grid-card" data-idx="${idx}">
         <div>
           <div class="c-card-top">
-            <span class="c-tag">${p.tag}</span>
-            <span class="c-num">${p.num}</span>
+            <span class="c-tag">${escapeHtml(p.tag)}</span>
+            <span class="c-num">${escapeHtml(p.num)}</span>
           </div>
-          <h3 class="c-title">${p.title}</h3>
-          <p class="c-desc">${p.desc}</p>
+          <h3 class="c-title">${escapeHtml(p.title)}</h3>
+          <p class="c-desc">${escapeHtml(p.desc)}</p>
         </div>
         <div class="c-footer" style="margin-top:16px;">
-          <span class="c-stack">${p.stack.slice(0, 3).join(' · ')}</span>
+          <span class="c-stack">${escapeHtml(p.stack.slice(0, 3).join(' · '))}</span>
           <span class="c-open">Details ↗</span>
         </div>
       </div>
     `).join('');
 
     gridView.querySelectorAll('.proj-grid-card').forEach(el => {
-      el.addEventListener('click', () => {
-        openProjectModal(projects[Number(el.dataset.idx)]);
-      });
+      const openGridCard = () => openProjectModal(projects[Number(el.dataset.idx)]);
+      el.addEventListener('click', openGridCard);
+      bindKeyboardActivation(el, openGridCard);
     });
   }
 
@@ -675,12 +699,12 @@
     document.getElementById('pmTag').textContent = proj.tag;
     document.getElementById('pmTitle').textContent = proj.title;
     document.getElementById('pmDesc').textContent = proj.desc;
-    document.getElementById('pmBullets').innerHTML = proj.bullets.map(b => `<li>${b}</li>`).join('');
-    document.getElementById('pmTech').innerHTML = proj.stack.map(s => `<span>${s}</span>`).join('');
+    document.getElementById('pmBullets').innerHTML = proj.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('');
+    document.getElementById('pmTech').innerHTML = proj.stack.map(s => `<span>${escapeHtml(s)}</span>`).join('');
 
-    let actions = `<a href="${proj.github}" target="_blank" rel="noopener" class="primary">View on GitHub ↗</a>`;
+    let actions = `<a href="${escapeHtml(proj.github)}" target="_blank" rel="noopener noreferrer" class="primary">View on GitHub ↗</a>`;
     if (proj.live) {
-      actions += `<a href="${proj.live}" target="_blank" rel="noopener" class="secondary">Launch Live Demo ↗</a>`;
+      actions += `<a href="${escapeHtml(proj.live)}" target="_blank" rel="noopener noreferrer" class="secondary">Launch Live Demo ↗</a>`;
     }
     document.getElementById('pmActions').innerHTML = actions;
     projectModal.classList.add('open');
@@ -745,6 +769,8 @@
   }
 
   if (certTabs) {
+    const allTab = certTabs.querySelector('[data-filter="all"]');
+    if (allTab) allTab.textContent = `All Credentials (${certCards.length})`;
     certTabs.querySelectorAll('.cert-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         certTabs.querySelectorAll('.cert-tab').forEach(t => t.classList.remove('active'));
@@ -762,12 +788,14 @@
   const closeLightbox = document.getElementById('closeLightbox');
 
   document.querySelectorAll('[data-lightbox-img]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
+    const openLightbox = (e) => {
+      if (e) e.preventDefault();
       lightboxImg.src = el.dataset.lightboxImg;
       lightboxTitle.textContent = el.dataset.lightboxTitle || 'Credential Preview';
       lightboxModal.classList.add('open');
-    });
+    };
+    el.addEventListener('click', openLightbox);
+    bindKeyboardActivation(el, openLightbox);
   });
 
   if (closeLightbox) closeLightbox.addEventListener('click', () => lightboxModal.classList.remove('open'));
@@ -775,24 +803,30 @@
     if (e.target === lightboxModal) lightboxModal.classList.remove('open');
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      projectModal.classList.remove('open');
-      lightboxModal.classList.remove('open');
-    }
-  });
-
   // ------------------------------------------------------------------------
   // 8. MOBILE MENU, COPY BUTTONS & CONTACT FORM
   // ------------------------------------------------------------------------
   const mobileBtn = document.getElementById('mobileMenuBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
+  function setMobileDrawer(open) {
+    if (!mobileBtn || !mobileDrawer) return;
+    mobileDrawer.classList.toggle('open', open);
+    mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
   if (mobileBtn && mobileDrawer) {
-    mobileBtn.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
+    mobileBtn.addEventListener('click', () => setMobileDrawer(!mobileDrawer.classList.contains('open')));
     mobileDrawer.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => mobileDrawer.classList.remove('open'));
+      a.addEventListener('click', () => setMobileDrawer(false));
     });
   }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (projectModal) projectModal.classList.remove('open');
+      if (lightboxModal) lightboxModal.classList.remove('open');
+      setMobileDrawer(false);
+    }
+  });
 
   const toast = document.getElementById('toast');
   function showToast(msg) {
@@ -802,11 +836,28 @@
     setTimeout(() => toast.classList.remove('show'), 2600);
   }
 
+  async function copyTextWithFallback(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (!ok) throw new Error('Clipboard copy failed');
+  }
+
   document.querySelectorAll('.quick-copy-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      navigator.clipboard.writeText(btn.dataset.copy).then(() => {
-        showToast(`Copied: ${btn.dataset.copy}`);
-      });
+      copyTextWithFallback(btn.dataset.copy)
+        .then(() => showToast(`Copied: ${btn.dataset.copy}`))
+        .catch(() => showToast('Copy unavailable in this browser context'));
     });
   });
 
@@ -846,33 +897,45 @@
     }, 3200);
   }
 
-  // Animated Stat Numbers Count-Up
-  document.querySelectorAll('.stat-num').forEach((el) => {
-    const rawText = el.textContent.trim();
-    const hasPlus = rawText.includes('+');
-    const numVal = parseFloat(rawText.replace('+', ''));
-    const isFloat = rawText.includes('.');
-    const padZero = rawText.startsWith('0') && !isFloat;
-    if (isNaN(numVal)) return;
+  // Animated Stat Numbers Count-Up (starts once hero is revealed after preloader)
+  let countersStarted = false;
+  startStatCounters = () => {
+    if (countersStarted) return;
+    countersStarted = true;
+    document.querySelectorAll('.stat-num').forEach((el) => {
+      const rawText = el.textContent.trim();
+      const hasPlus = rawText.includes('+');
+      const numVal = parseFloat(rawText.replace('+', ''));
+      const isFloat = rawText.includes('.');
+      const padZero = rawText.startsWith('0') && !isFloat;
+      if (isNaN(numVal)) return;
 
-    let current = 0;
-    const steps = 28;
-    const inc = numVal / steps;
-    const iv = setInterval(() => {
-      current += inc;
-      if (current >= numVal) {
-        current = numVal;
-        clearInterval(iv);
-      }
-      const formatted = isFloat
-        ? current.toFixed(2)
-        : (padZero ? String(Math.round(current)).padStart(2, '0') : String(Math.round(current)));
-      el.innerHTML = formatted + (hasPlus ? '<span class="text-red">+</span>' : '');
-    }, 35);
-  });
+      let current = 0;
+      const steps = 28;
+      const inc = numVal / steps;
+      const iv = setInterval(() => {
+        current += inc;
+        if (current >= numVal) {
+          current = numVal;
+          clearInterval(iv);
+        }
+        const formatted = isFloat
+          ? current.toFixed(2)
+          : (padZero ? String(Math.round(current)).padStart(2, '0') : String(Math.round(current)));
+        el.innerHTML = formatted + (hasPlus ? '<span class="text-red">+</span>' : '');
+      }, 35);
+    });
+  };
+  if (preloader && (preloader.classList.contains('done') || preloader.style.display === 'none')) {
+    startStatCounters();
+  }
 
-  // Keyboard Left/Right Arrow support for Projects 3D Carousel
+  // Keyboard Left/Right Arrow support for Projects 3D Carousel (skip inside inputs/modals)
   document.addEventListener('keydown', (e) => {
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if ((projectModal && projectModal.classList.contains('open')) ||
+        (lightboxModal && lightboxModal.classList.contains('open'))) return;
     if (e.key === 'ArrowRight') {
       currentIdx = (currentIdx + 1) % projects.length;
       updateCarouselPositions();
