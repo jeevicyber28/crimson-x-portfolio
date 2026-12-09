@@ -5,7 +5,7 @@
 
 > 🌐 **Live Showcase:** [https://jeevicyber28.github.io/crimson-x-portfolio/](https://jeevicyber28.github.io/crimson-x-portfolio/)
 
-A dark obsidian & glowing crimson cybersecurity portfolio featuring fractured X-beam glass geometry, ambient ember particle canvas, 3D coverflow project showcase, hanging portrait gallery card, interactive capabilities accordion, animated skill meters, and a 24+ verified CTF/certificate inspection vault.
+A dark obsidian & glowing crimson cybersecurity portfolio featuring fractured X-beam glass geometry, ambient ember particle canvas, 3D coverflow project showcase, hanging portrait gallery card, interactive capabilities accordion, animated skill meters, and a 29-card verified CTF/certificate inspection vault.
 
 ---
 
@@ -17,7 +17,7 @@ A dark obsidian & glowing crimson cybersecurity portfolio featuring fractured X-
 - **About & Hanging Portrait (`ABOUT JEEVIRAJ.`):** Suspended frame with top wall pin, twin diagonal wires, crimson aura, and gentle pendulum motion.
 - **Capabilities Accordion (`CAPABILITIES.`):** Expandable service & internship tracks (**K7 Academy**, **BCBuzz Technologies**, **Prodigy InfoTech**, **SkillCraft Technology**, **CLLMSE AI Security**).
 - **Cyber Skills & Dual Marquee Toolkit:** Animated progress meters (`Python`, `SOC & SIEM`, `Web Pentesting`, `Network Forensics`, `DFIR`, `AI & LLM Security`, `Linux`, `Java (Basics) & SQL`) + infinite dual-track toolkit marquee.
-- **CTF Honors & Credential Vault:** 24+ searchable/filterable tournament scoreboards, award photos, and verified certificates with Lightbox modal zoom.
+- **CTF Honors & Credential Vault:** 29 searchable/filterable tournament scoreboards, award photos, and verified certificates with Lightbox modal zoom.
 
 ---
 
@@ -26,3 +26,11 @@ A dark obsidian & glowing crimson cybersecurity portfolio featuring fractured X-
 - **HTML5 & Semantic Architecture**
 - **CSS3 Glassmorphism, 3D Transforms & Keyframes**
 - **Vanilla JavaScript (ES6+), Canvas Particle System & IntersectionObserver**
+
+---
+
+## 🧪 Automated Verification
+
+```bash
+node tests/verify_site.mjs
+```
