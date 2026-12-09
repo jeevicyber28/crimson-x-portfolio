@@ -87,6 +87,28 @@
   }
 
   // ------------------------------------------------------------------------
+  // 1B. SAKURA-RAIN FULL PORTFOLIO PETALS (npm install sakura-rain)
+  // ------------------------------------------------------------------------
+  if (typeof window.SakuraRain === 'function') {
+    try {
+      window.__sakuraRain = new window.SakuraRain({
+        count: 72,
+        speed: 0.92,
+        wind: 0.25,
+        size: [11, 23],
+        colors: ['#ff2e43', '#ff5c77', '#ff8fa3', '#ffb7c9', '#dc2626'],
+        opacity: [0.48, 0.88],
+        zIndex: 45,
+        interactive: true,
+        respectReducedMotion: true,
+        autoStart: true
+      });
+    } catch (err) {
+      console.warn('SakuraRain init fallback:', err);
+    }
+  }
+
+  // ------------------------------------------------------------------------
   // 2. MINIMAL SUBTLE AMBIENT DUST (Clean Dark Canvas — Zero Background Clutter)
   // ------------------------------------------------------------------------
   const threeCanvas = document.getElementById('threeBg');
