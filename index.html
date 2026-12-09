@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JEEVIRAJ V — Cybersecurity Analyst &amp; Ethical Hacker</title>
+  <title>JEEVIRAJ V — Cybersecurity Analyst &amp; Ethical Hacker | Emerald Dusk</title>
   <meta name="description" content="Portfolio of Jeeviraj V: Cybersecurity Analyst, SOC & DFIR Specialist, Ethical Hacker, 1st Place Mirage & AURA CTF Champion, Rank #6 Global CSS CTF Sydney.">
   <meta name="keywords" content="Jeeviraj V, jeevicyber28, cybersecurity portfolio, SOC analyst, ethical hacker, cybersec-toolkit, nightwatch-soc, BitBr34kers">
   <meta name="author" content="Jeeviraj V">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- =========================================================================
-       CINEMATIC GLITCH-SLICE PRELOADER (Top-left counter + Bottom-center tagline)
+       CINEMATIC GLITCH-SLICE PRELOADER (Emerald Dusk)
        ========================================================================= -->
   <div class="preloader" id="preloader">
     <div class="preloader-counter" id="preloaderCounter">00</div>
@@ -30,19 +30,17 @@
     </div>
     <div class="preloader-bottom-center">
       <div class="preloader-line"></div>
-      <p class="preloader-tagline">EVERY PACKET TELLS A STORY &bull; CYBER DEFENSE IN 3D</p>
+      <p class="preloader-tagline">EVERY PACKET TELLS A STORY &bull; EMERALD DUSK 3D</p>
     </div>
     <button class="preloader-skip" id="preloaderSkip" type="button">SKIP INTRO →</button>
   </div>
 
   <!-- =========================================================================
-       THREE.JS 3D WEBGL SCENE + AMBIENT CRIMSON BACKDROP
+       HERO-EMERALD 3D WEBGL CHERRY BLOSSOM FOREST & GOLDEN SUNSET BACKDROP
        ========================================================================= -->
   <div class="ambient-bg" aria-hidden="true">
-    <canvas id="threeBg"></canvas>
-    <div class="glow-orb orb-top-left"></div>
-    <div class="glow-orb orb-mid-right"></div>
-    <div class="glow-orb orb-bottom-left"></div>
+    <canvas id="gl"></canvas>
+    <div class="emerald-scroll-veil" id="emeraldScrollVeil"></div>
     <div class="vignette-overlay"></div>
   </div>
 
@@ -89,98 +87,28 @@
     <a href="resume.pdf" download="Jeeviraj_V_Resume.pdf" class="drawer-link highlight">DOWNLOAD CV ↓</a>
   </div>
 
-  <main class="main-wrap">
+  <main class="main-wrap emerald-wrap">
 
     <!-- =======================================================================
-         1. HERO SECTION — SHATTERED X GLASS PANEL & CUTOUT PORTRAIT (0:01-0:04)
+         1. EMERALD DUSK 3D HERO SECTION (From hero-emerald.html)
          ======================================================================= -->
-    <section class="hero-section" id="home">
-      <div class="hero-panel" id="heroPanel">
-
-        <!-- Shattered Crimson X Beams, 3D Cyber Core Canvas & Smoke Backdrop -->
-        <div class="hero-bg-fx" aria-hidden="true">
-          <div class="crimson-smoke smoke-1"></div>
-          <div class="crimson-smoke smoke-2"></div>
-          <div class="crimson-smoke smoke-3"></div>
-          <canvas id="hero3dCanvas"></canvas>
-
-          <!-- Shattered Glass X Beam Lines (Matching Video Frame 0:02) -->
-          <svg class="shard-x-svg" viewBox="0 0 1400 760" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="beamRed" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ff2b2b" stop-opacity="0.75"/>
-                <stop offset="50%" stop-color="#991b1b" stop-opacity="0.35"/>
-                <stop offset="100%" stop-color="#ef4444" stop-opacity="0.8"/>
-              </linearGradient>
-              <linearGradient id="shardDark" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#140606" stop-opacity="0.72"/>
-                <stop offset="100%" stop-color="#050202" stop-opacity="0.92"/>
-              </linearGradient>
-              <filter id="redGlow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="5" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
-
-            <!-- Translucent Dark Glass Facet Polygons forming the fractured frame -->
-            <polygon points="0,0 320,0 560,390 420,760 0,760" fill="url(#shardDark)" stroke="rgba(255,48,48,0.28)" stroke-width="1.5"/>
-            <polygon points="345,0 645,0 795,315 585,375" fill="rgba(18,5,5,0.45)" stroke="rgba(255,48,48,0.35)" stroke-width="1.5"/>
-            <polygon points="675,0 1065,0 820,305" fill="rgba(20,4,4,0.38)" stroke="rgba(255,60,60,0.42)" stroke-width="1.5"/>
-            <polygon points="1095,0 1400,0 1400,760 1120,760 850,335" fill="rgba(12,4,4,0.62)" stroke="rgba(255,48,48,0.32)" stroke-width="1.5"/>
-            <polygon points="445,760 585,405 815,345 1090,760" fill="rgba(10,3,3,0.42)" stroke="rgba(255,48,48,0.35)" stroke-width="1.5"/>
-
-            <!-- Glowing Red X Seam Beams -->
-            <line x1="330" y1="-10" x2="825" y2="770" stroke="url(#beamRed)" stroke-width="3" filter="url(#redGlow)"/>
-            <line x1="1085" y1="-10" x2="430" y2="770" stroke="url(#beamRed)" stroke-width="3" filter="url(#redGlow)"/>
-            <line x1="575" y1="390" x2="830" y2="325" stroke="#ff3b3b" stroke-width="2" stroke-opacity="0.65" filter="url(#redGlow)"/>
-          </svg>
-        </div>
-
-        <!-- Left Text Column -->
-        <div class="hero-left">
-          <div class="hero-eyebrow">
-            <span class="pulse-red"></span>
-            <span>CYBERSECURITY ANALYST &bull; TEAM BITBR34KERS</span>
-          </div>
-
-          <h1 class="hero-title">JEEVIRAJ V</h1>
-
-          <div class="hero-role">
-            SOC &amp; DFIR SPECIALIST &nbsp;|&nbsp; ETHICAL HACKER
-          </div>
-
-          <p class="hero-desc">
-            Turning threat telemetry into intelligence, breaking web apps &amp; networks in global CTFs, and building resilient SOC platforms.
-          </p>
-
-          <div class="hero-cta-row">
-            <a href="#work" class="btn-hero-pill">
-              <span>VIEW MY WORK</span>
-              <span class="circle-arrow">↓</span>
-            </a>
-            <a href="#contact" class="btn-hero-ghost">GET IN TOUCH</a>
+    <section class="hero-section emerald-hero-section" id="home">
+      <div class="hero" id="heroPanel">
+        <div class="shade"></div>
+        <div class="txt hero-left">
+          <div class="tag">Cybersecurity Analyst &bull; Team BitBr34kers</div>
+          <h1 class="emerald-h1">JEEVIRAJ V</h1>
+          <div class="sub hero-role">AI &amp; LLM SECURITY | CLLMSE CERTIFIED</div>
+          <p class="emerald-p">Turning threat telemetry into intelligence, breaking web apps &amp; networks in global CTFs, and building resilient SOC platforms.</p>
+          <div class="btns">
+            <a href="#work" class="b1">VIEW MY WORK ↓</a>
+            <a href="#contact" class="b2">GET IN TOUCH</a>
           </div>
         </div>
-
-        <!-- Right Cutout Portrait Framed by X Beams -->
-        <div class="hero-right">
-          <div class="portrait-stage">
-            <div class="portrait-crimson-aura"></div>
-            <img src="profile_cutout.png" alt="Jeeviraj V — Cybersecurity Analyst" class="hero-cutout-img">
-            <!-- Subtle dark vignette blend at bottom of shirt -->
-            <div class="portrait-bottom-fade"></div>
-            <!-- Overlay dark glass diagonal beam passing subtly across foreground like in video -->
-            <div class="foreground-x-seam"></div>
-          </div>
-        </div>
-
       </div>
 
       <!-- =====================================================================
-           HERO STATS ROW (Matching Video 0:05 — 3 Cards Directly Below Hero)
+           HERO STATS ROW (Emerald Dusk Glass Cards Directly Below Hero Fold)
            ===================================================================== -->
       <div class="hero-stats-grid">
         <div class="stat-box reveal">

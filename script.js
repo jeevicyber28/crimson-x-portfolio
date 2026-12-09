@@ -87,17 +87,17 @@
   }
 
   // ------------------------------------------------------------------------
-  // 1B. SAKURA-RAIN FULL PORTFOLIO PETALS (npm install sakura-rain)
+  // 1B. SAKURA-RAIN FULL PORTFOLIO PETALS (Emerald Dusk Gold & Sakura Rose)
   // ------------------------------------------------------------------------
   if (typeof window.SakuraRain === 'function') {
     try {
       window.__sakuraRain = new window.SakuraRain({
-        count: 72,
-        speed: 0.92,
-        wind: 0.25,
-        size: [11, 23],
-        colors: ['#ff2e43', '#ff5c77', '#ff8fa3', '#ffb7c9', '#dc2626'],
-        opacity: [0.48, 0.88],
+        count: 38,
+        speed: 0.85,
+        wind: 0.22,
+        size: [10, 20],
+        colors: ['#ffe08a', '#f2c14e', '#e598a4', '#ffb7c9', '#d9a24a'],
+        opacity: [0.42, 0.82],
         zIndex: 45,
         interactive: true,
         respectReducedMotion: true,
@@ -109,266 +109,299 @@
   }
 
   // ------------------------------------------------------------------------
-  // 2. MINIMAL SUBTLE AMBIENT DUST (Clean Dark Canvas — Zero Background Clutter)
+  // 2. EMERALD DUSK 3D CHERRY-BLOSSOM FOREST & BIRDS (Whole-Portfolio Canvas)
   // ------------------------------------------------------------------------
-  const threeCanvas = document.getElementById('threeBg');
-  if (threeCanvas && typeof THREE !== 'undefined') {
+  const cv = document.getElementById('gl');
+  const scrollVeilEl = document.getElementById('emeraldScrollVeil');
+  if (cv && typeof THREE !== 'undefined') {
     try {
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 150);
-      camera.position.set(0, 0, 28);
-
-      const renderer = new THREE.WebGLRenderer({ canvas: threeCanvas, alpha: true, antialias: false });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-
-      const glowC = document.createElement('canvas');
-      glowC.width = 32; glowC.height = 32;
-      const gCtx = glowC.getContext('2d');
-      const grad = gCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
-      grad.addColorStop(0, 'rgba(255, 65, 80, 0.8)');
-      grad.addColorStop(1, 'rgba(180, 10, 20, 0)');
-      gCtx.fillStyle = grad;
-      gCtx.fillRect(0, 0, 32, 32);
-      const emberTex = new THREE.CanvasTexture(glowC);
-
-      const pCount = 260;
-      const pPos = new Float32Array(pCount * 3);
-      const pVel = new Float32Array(pCount);
-      for (let i = 0; i < pCount; i++) {
-        pPos[i * 3] = (Math.random() - 0.5) * 90;
-        pPos[i * 3 + 1] = (Math.random() - 0.5) * 65;
-        pPos[i * 3 + 2] = (Math.random() - 0.5) * 45;
-        pVel[i] = 0.012 + Math.random() * 0.025;
+      const PAL = [
+        {
+          n: 'Emerald Dusk',
+          sky: ['#030f0d', '#0c3d36', '#1f7a64', '#d9a24a', '#ffe08a'],
+          sun: ['#fff7c9', '#f2c14e'],
+          trunk: '#04120f',
+          bloom: '#a86a74',
+          ground: '#04120f',
+          bird: '#030e0c',
+          bg: '#04110e',
+          sh: '4,17,14',
+          acc: '#ffe08a'
+        }
+      ];
+      const cur = 0;
+      function rng(s) {
+        return () => {
+          s |= 0;
+          s = (s + 0x6D2B79F5) | 0;
+          let t = Math.imul(s ^ (s >>> 15), 1 | s);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
       }
-      const pGeo = new THREE.BufferGeometry();
-      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-      const pMat = new THREE.PointsMaterial({
-        size: 0.65,
-        map: emberTex,
+
+      const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+      R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+      const S = new THREE.Scene();
+      const C = new THREE.PerspectiveCamera(55, 1, 0.1, 1000);
+      S.fog = new THREE.Fog(0xffd27a, 6, 115);
+
+      // Sky dome shader
+      const U = {
+        c0: { value: new THREE.Color() },
+        c1: { value: new THREE.Color() },
+        c2: { value: new THREE.Color() },
+        c3: { value: new THREE.Color() },
+        c4: { value: new THREE.Color() },
+        s1: { value: new THREE.Color() },
+        sg: { value: new THREE.Color() },
+        sun: { value: new THREE.Vector3(0.35, 0.13, -1).normalize() }
+      };
+      const sky = new THREE.Mesh(
+        new THREE.SphereGeometry(500, 32, 20),
+        new THREE.ShaderMaterial({
+          side: THREE.BackSide,
+          depthWrite: false,
+          fog: false,
+          uniforms: U,
+          vertexShader: 'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+          fragmentShader: `varying vec3 vD;uniform vec3 c0,c1,c2,c3,c4,s1,sg,sun;
+void main(){vec3 d=normalize(vD);float h=max(d.y,0.);
+vec3 c=mix(c4,c3,smoothstep(0.,.08,h));c=mix(c,c2,smoothstep(.06,.28,h));c=mix(c,c1,smoothstep(.22,.6,h));c=mix(c,c0,smoothstep(.5,1.,h));
+float s=max(dot(d,sun),0.);
+c+=sg*(pow(s,5.)*.3+pow(s,50.)*.8);
+for(int i=0;i<3;i++){float f=float(i);float y=.1+f*.085+.012*sin(d.x*(9.+f*4.)+f*2.);float band=exp(-pow((d.y-y)*(70.-f*12.),2.));c=mix(c,c1*.7,band*(.42-f*.08));}
+c=mix(c,s1,smoothstep(.9983,.9989,s));
+gl_FragColor=vec4(c,1.);}`
+        })
+      );
+      S.add(sky);
+
+      // Ground terrain
+      const hF = (x, z) => Math.sin(x * 0.07) * 0.7 + Math.cos(z * 0.05 + 1.0) * 0.8;
+      const gg = new THREE.PlaneGeometry(340, 340, 90, 90);
+      gg.rotateX(-Math.PI / 2);
+      const gp = gg.attributes.position;
+      for (let i = 0; i < gp.count; i++) gp.setY(i, hF(gp.getX(i), gp.getZ(i)));
+      gg.computeVertexNormals();
+      const gm = new THREE.MeshBasicMaterial({ color: 0x000000 });
+      S.add(new THREE.Mesh(gg, gm));
+
+      // Procedural cherry-blossom trees (40 trees with InstancedMesh branches & blooms)
+      const rnd = rng(7), br = [], bl = [], Y = new THREE.Vector3(0, 1, 0), X0 = new THREE.Vector3(1, 0, 0);
+      let SC = 1;
+      function grow(p, d, len, r, dep) {
+        br.push([p.x, p.y, p.z, d.x, d.y, d.z, len, r]);
+        const e = p.clone().addScaledVector(d, len);
+        if (dep === 2) bl.push([e.x, e.y, e.z, 0.75 * SC]);
+        if (dep <= 1) {
+          for (let k = 0; k < 2; k++) {
+            bl.push([
+              e.x + (rnd() - 0.5) * 0.9 * SC,
+              e.y + (rnd() - 0.5) * 0.9 * SC,
+              e.z + (rnd() - 0.5) * 0.9 * SC,
+              SC * (0.38 + rnd() * 0.35)
+            ]);
+          }
+        }
+        if (dep === 0) return;
+        const n = rnd() < 0.2 ? 3 : 2;
+        for (let i = 0; i < n; i++) {
+          const u = new THREE.Vector3()
+            .crossVectors(d, Math.abs(d.y) < 0.9 ? Y : X0)
+            .normalize()
+            .applyAxisAngle(d, (i / n) * 6.283 + rnd() * 1.3);
+          const nd = d.clone().applyAxisAngle(u, 0.45 + rnd() * 0.5);
+          nd.y += 0.14;
+          nd.normalize();
+          grow(e, nd, len * (0.72 + rnd() * 0.1), r * 0.68, dep - 1);
+        }
+      }
+      for (let i = 0; i < 40; i++) {
+        const z = -Math.pow(rnd(), 0.8) * 88 + 3;
+        let x;
+        if (z > -12) x = (rnd() < 0.5 ? -1 : 1) * (5 + rnd() * 10);
+        else if (rnd() < 0.8) x = (rnd() < 0.5 ? -1 : 1) * (6 + rnd() * 48);
+        else x = (rnd() - 0.5) * 34;
+        SC = (0.9 + rnd() * 0.7) * (1 + (-z) / 55);
+        const lean = new THREE.Vector3((rnd() - 0.5) * 0.25, 1, (rnd() - 0.5) * 0.25).normalize();
+        grow(new THREE.Vector3(x, hF(x, z) - 0.2, z), lean, 2.3 * SC, 0.17 * SC, 6);
+      }
+
+      const cyl = new THREE.CylinderGeometry(0.68, 1, 1, 5);
+      cyl.translate(0, 0.5, 0);
+      const trunkM = new THREE.MeshBasicMaterial({ color: 0x000000 });
+      const trunks = new THREE.InstancedMesh(cyl, trunkM, br.length);
+      const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Pp = new THREE.Vector3(), Sv = new THREE.Vector3(), Dv = new THREE.Vector3();
+      br.forEach((b, i) => {
+        Dv.set(b[3], b[4], b[5]);
+        Q.setFromUnitVectors(Y, Dv);
+        M.compose(Pp.set(b[0], b[1], b[2]), Q, Sv.set(b[7], b[6], b[7]));
+        trunks.setMatrixAt(i, M);
+      });
+      S.add(trunks);
+
+      const bloomM = new THREE.MeshBasicMaterial({ color: 0x000000 });
+      const blooms = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), bloomM, bl.length);
+      const cc = new THREE.Color();
+      bl.forEach((b, i) => {
+        M.compose(Pp.set(b[0], b[1], b[2]), Q.identity(), Sv.setScalar(b[3]));
+        blooms.setMatrixAt(i, M);
+        cc.setScalar(0.7 + rnd() * 0.55);
+        blooms.setColorAt(i, cc);
+      });
+      S.add(blooms);
+
+      // Wind vertex shader sway
+      const uW = { uTime: { value: 0 } };
+      const swayF = (sh) => {
+        sh.uniforms.uTime = uW.uTime;
+        sh.vertexShader = sh.vertexShader
+          .replace('#include <project_vertex>', `
+ vec4 mvPosition=vec4(transformed,1.0);
+ #ifdef USE_INSTANCING
+ mvPosition=instanceMatrix*mvPosition;
+ #endif
+ vec4 wp=modelMatrix*mvPosition;
+ float hh=min(max(wp.y,0.),22.);float f=hh*hh*.0024;
+ float g=.5+.5*sin(uTime*.55+wp.z*.06-wp.x*.02);
+ wp.x+=f*(.45+g*.9+.35*sin(uTime*1.5+wp.x*.22+wp.z*.14));
+ wp.z+=f*.25*cos(uTime*1.2+wp.x*.17);
+ wp.y-=f*.05*g;
+ mvPosition=viewMatrix*wp;
+ gl_Position=projectionMatrix*mvPosition;`)
+          .replace('void main() {', 'uniform float uTime;\nvoid main() {');
+      };
+      trunkM.onBeforeCompile = swayF;
+      bloomM.onBeforeCompile = swayF;
+
+      // Flying bird flocks toward the sunset
+      const wg = new THREE.BufferGeometry();
+      wg.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, -0.3, 0, 0, 0.4, 1.4, 0, 0.25], 3));
+      const birdM = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
+      const flocks = [];
+      const defs = [[-18, 9, -14, 7, 1, 6], [10, 13, -40, 6, 0.9, 5], [24, 8, 4, 5, 0.85, 8], [-40, 11, -60, 9, 1.2, 4], [-6, 6.5, 6, 1, 1.5, 9], [16, 12, -4, 1, 1.1, 7]];
+      defs.forEach(([x, y, z, n, s, v]) => {
+        const g = new THREE.Group();
+        g.position.set(x, y, z);
+        const bs = [];
+        for (let k = 0; k < n; k++) {
+          const b = new THREE.Group();
+          const r = new THREE.Mesh(wg, birdM);
+          const l = new THREE.Mesh(wg, birdM);
+          l.scale.x = -1;
+          b.add(r, l);
+          b.scale.setScalar(s);
+          const j = Math.ceil(k / 2);
+          b.position.set((k % 2 ? 1 : -1) * j * 1.9 * s, (rnd() - 0.5) * 0.5, j * 1.6 * s);
+          g.add(b);
+          bs.push({ b, r, l, ph: rnd() * 6, f: 6 + rnd() * 3 });
+        }
+        S.add(g);
+        flocks.push({ g, bs, v, y0: y, ph: rnd() * 6 });
+      });
+
+      // 950 WebGL wind-blown drifting petals
+      const NP = 950, pp = new Float32Array(NP * 3), pr = new Float32Array(NP * 3);
+      for (let i = 0; i < NP; i++) {
+        pp.set([(rnd() - 0.5) * 80, rnd() * 22, -62 + rnd() * 80], i * 3);
+        pr.set([rnd(), rnd(), rnd()], i * 3);
+      }
+      const pg = new THREE.BufferGeometry();
+      pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+      pg.setAttribute('rnd', new THREE.BufferAttribute(pr, 3));
+      const petalMat = new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        opacity: 0.45
+        uniforms: {
+          uTime: uW.uTime,
+          uScale: { value: 600 },
+          uColor: { value: new THREE.Color() },
+          uFog: { value: new THREE.Color() }
+        },
+        vertexShader: `attribute vec3 rnd;uniform float uTime,uScale;varying float vF;varying float vR;
+void main(){vec3 p=position;
+ p.x=mod(p.x+uTime*(2.4+rnd.x*2.6)+40.,80.)-40.;
+ p.y=mod(p.y-uTime*(.8+rnd.x*.9),22.);
+ p.x+=sin(uTime*.9+rnd.y*6.)*.8;p.z+=cos(uTime*.7+rnd.y*6.)*.8;p.y+=sin(uTime*1.4+rnd.y*9.)*.25;
+ vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
+ gl_PointSize=(rnd.z*.4+.22)*uScale/(-mv.z);vF=smoothstep(10.,100.,-mv.z);vR=rnd.y*6.283+uTime*(1.+rnd.x);}`,
+        fragmentShader: `uniform vec3 uColor,uFog;varying float vF;varying float vR;
+void main(){vec2 c=gl_PointCoord-.5;float cs=cos(vR),sn=sin(vR);c=vec2(c.x*cs-c.y*sn,c.x*sn+c.y*cs);c.y*=1.7;
+ float d=length(c);if(d>.5)discard;
+ gl_FragColor=vec4(mix(uColor,uFog,vF),smoothstep(.5,.25,d)*.95);}`
       });
-      const particles = new THREE.Points(pGeo, pMat);
-      scene.add(particles);
+      S.add(new THREE.Points(pg, petalMat));
 
-      window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
-
-      function animateMinimalBg() {
-        const attr = pGeo.getAttribute('position');
-        for (let i = 0; i < pCount; i++) {
-          let py = attr.getY(i) + pVel[i];
-          if (py > 32) py = -32;
-          attr.setY(i, py);
-        }
-        attr.needsUpdate = true;
-        renderer.render(scene, camera);
-        requestAnimationFrame(animateMinimalBg);
+      function applyPal() {
+        const P = PAL[cur];
+        ['c0', 'c1', 'c2', 'c3', 'c4'].forEach((k, i) => U[k].value.set(P.sky[i]));
+        U.s1.value.set(P.sun[0]);
+        U.sg.value.set(P.sun[1]).multiplyScalar(0.55);
+        S.fog.color.set(P.sky[4]);
+        R.setClearColor(P.sky[4]);
+        petalMat.uniforms.uColor.value.set(P.bloom).lerp(new THREE.Color(0xffffff), 0.55);
+        petalMat.uniforms.uFog.value.set(P.sky[4]);
+        gm.color.set(P.ground);
+        trunkM.color.set(P.trunk);
+        bloomM.color.set(P.bloom);
+        birdM.color.set(P.bird);
       }
-      animateMinimalBg();
-    } catch (err) {
-      console.warn('WebGL fallback:', err);
-    }
-  }
+      applyPal();
 
-  // ------------------------------------------------------------------------
-  // 2B. HERO CENTER 4-PART SPLIT 3D SQUARE ASSEMBLY (Separate -> Join)
-  // ------------------------------------------------------------------------
-  const hero3dCanvas = document.getElementById('hero3dCanvas');
-  if (hero3dCanvas && heroPanelEl && typeof THREE !== 'undefined') {
-    try {
-      const hScene = new THREE.Scene();
-      const hw = heroPanelEl.clientWidth || 1200;
-      const hh = heroPanelEl.clientHeight || 520;
-      const hCam = new THREE.PerspectiveCamera(45, hw / hh, 0.1, 100);
-      hCam.position.set(0, 0, 14);
-
-      const hRenderer = new THREE.WebGLRenderer({ canvas: hero3dCanvas, alpha: true, antialias: true });
-      hRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      hRenderer.setSize(hw, hh);
-
-      // Lighting
-      hScene.add(new THREE.AmbientLight(0x2a0508, 1.6));
-      const pLight1 = new THREE.PointLight(0xff2a3c, 6.0, 35);
-      pLight1.position.set(4, 4, 8);
-      hScene.add(pLight1);
-
-      const pLight2 = new THREE.PointLight(0xff6b7a, 3.5, 30);
-      pLight2.position.set(-5, -4, 6);
-      hScene.add(pLight2);
-
-      // Assembly group placed right at X-intersection center
-      const squareGroup = new THREE.Group();
-      const desktopOffset = hw > 980 ? 0.5 : 0;
-      squareGroup.position.set(desktopOffset, 0.1, -18);
-
-      // Glowing Crimson Energy Core hidden inside when joined, revealed when 4 parts separate
-      const coreMesh = new THREE.Mesh(
-        new THREE.OctahedronGeometry(0.68, 0),
-        new THREE.MeshBasicMaterial({ color: 0xff2e43, wireframe: true, transparent: true, opacity: 0.9 })
-      );
-      squareGroup.add(coreMesh);
-
-      const coreGlow = new THREE.Mesh(
-        new THREE.BoxGeometry(0.55, 0.55, 0.55),
-        new THREE.MeshStandardMaterial({ color: 0xff2e43, emissive: 0xff1e34, emissiveIntensity: 2.2 })
-      );
-      squareGroup.add(coreGlow);
-
-      // 4 Separate 3D Square Quadrants (Larger, Bolder, Faster Snap-Join)
-      const blockGeo = new THREE.BoxGeometry(1.78, 1.78, 0.62);
-      const edgeGeo = new THREE.EdgesGeometry(blockGeo);
-      const blockMat = new THREE.MeshStandardMaterial({
-        color: 0x24060a,
-        metalness: 0.82,
-        roughness: 0.14,
-        emissive: 0x6e0814,
-        emissiveIntensity: 1.05
+      let mx = 0, my = 0, sx = 0, sy = 0;
+      window.addEventListener('pointermove', (e) => {
+        mx = e.clientX / window.innerWidth - 0.5;
+        my = e.clientY / window.innerHeight - 0.5;
       });
-      const edgeMat = new THREE.LineBasicMaterial({ color: 0xff455a, transparent: true, opacity: 1.0 });
-      const innerFaceGeo = new THREE.BoxGeometry(1.36, 1.36, 0.64);
-      const innerFaceMat = new THREE.MeshBasicMaterial({ color: 0xff2e43, wireframe: true, transparent: true, opacity: 0.34 });
+      function fit() {
+        const w = window.innerWidth || 1280;
+        const h = window.innerHeight || 720;
+        R.setSize(w, h, false);
+        C.aspect = w / h;
+        C.fov = w / h < 1 ? 75 : 55;
+        C.updateProjectionMatrix();
+        petalMat.uniforms.uScale.value = R.domElement.height / (2 * Math.tan((C.fov * Math.PI) / 360));
+      }
+      window.addEventListener('resize', fit);
+      fit();
 
-      // Tight joined coordinates (±0.93)
-      const quadCoords = [
-        { bx: -0.93, by:  0.93, sx: -1, sy:  1, rz:  0.32 },
-        { bx:  0.93, by:  0.93, sx:  1, sy:  1, rz: -0.32 },
-        { bx: -0.93, by: -0.93, sx: -1, sy: -1, rz: -0.32 },
-        { bx:  0.93, by: -0.93, sx:  1, sy: -1, rz:  0.32 }
-      ];
+      const clk = new THREE.Clock();
+      (function loop() {
+        const dt = Math.min(0.05, clk.getDelta());
+        const t = clk.elapsedTime;
+        uW.uTime.value = t;
+        sx += (mx - sx) * 0.05;
+        sy += (my - sy) * 0.05;
 
-      const quadrants = quadCoords.map((q) => {
-        const qGrp = new THREE.Group();
-        qGrp.add(new THREE.Mesh(blockGeo, blockMat));
-        qGrp.add(new THREE.LineSegments(edgeGeo, edgeMat));
-        qGrp.add(new THREE.Mesh(innerFaceGeo, innerFaceMat));
-        qGrp.position.set(q.bx, q.by, 0);
-        squareGroup.add(qGrp);
-        return { grp: qGrp, ...q };
-      });
+        const scrollFrac = Math.min(1, window.scrollY / Math.max((document.documentElement.scrollHeight - window.innerHeight) || 1, 1));
+        C.position.set(
+          Math.sin(t * 0.12) * 1.6 + sx * 7,
+          2.6 - sy * 1.2 + Math.sin(t * 0.2) * 0.15 + scrollFrac * 1.4,
+          14 - Math.sin(t * 0.07) * 1.5 - scrollFrac * 5.5
+        );
+        C.lookAt(sx * -3, 5.4 - scrollFrac * 0.9, -6);
+        sky.position.copy(C.position);
 
-      // Outer faint framing square ring
-      const frameGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(4.0, 4.0, 0.12));
-      const outerFrame = new THREE.LineSegments(
-        frameGeo,
-        new THREE.LineBasicMaterial({ color: 0xef233c, transparent: true, opacity: 0.35 })
-      );
-      outerFrame.position.z = -0.35;
-      squareGroup.add(outerFrame);
-
-      hScene.add(squareGroup);
-
-      let targetZ = 0;
-      let entrySep = 2.2; // Starts separated on entry and snaps smoothly together!
-      let clickExplode = 0;
-      let isHover = false;
-      let hMouseX = 0, hMouseY = 0;
-
-      triggerHero3DEntry = () => {
-        squareGroup.position.z = -14;
-        targetZ = 0;
-        entrySep = 2.4;
-      };
-
-      heroPanelEl.addEventListener('mouseenter', () => { isHover = true; });
-      heroPanelEl.addEventListener('mouseleave', () => { isHover = false; });
-      heroPanelEl.addEventListener('mousemove', (e) => {
-        const r = heroPanelEl.getBoundingClientRect();
-        hMouseX = ((e.clientX - r.left) / r.width - 0.5) * 2;
-        hMouseY = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      });
-      heroPanelEl.addEventListener('click', () => {
-        clickExplode = 1.65; // Explodes 4 parts apart in 3D then snaps back together!
-      });
-
-      window.addEventListener('resize', () => {
-        const nw = heroPanelEl.clientWidth || 1200;
-        const nh = heroPanelEl.clientHeight || 520;
-        hCam.aspect = nw / nh;
-        hCam.updateProjectionMatrix();
-        hRenderer.setSize(nw, nh);
-        squareGroup.position.x = nw > 980 ? 0.5 : 0;
-      });
-
-      const hClock = new THREE.Clock();
-      function animateHero3D() {
-        const dt = hClock.getElapsedTime();
-
-        // Decay entry separation & click burst cleanly back to joined state
-        entrySep *= 0.92;
-        clickExplode *= 0.93;
-
-        // Smooth periodic separate -> hold joined -> separate -> join wave
-        // Wave stays joined ~50% of time and cleanly separates the 4 parts ~50% of time
-        const rawWave = Math.sin(dt * 1.15);
-        const cycleSep = Math.max(0, rawWave) * 0.72;
-        const hoverSep = isHover ? 0.25 : 0;
-        const sep = entrySep + clickExplode + cycleSep + hoverSep;
-
-        // Position & 3D tilt of whole split-square assembly
-        squareGroup.position.z += (targetZ - squareGroup.position.z) * 0.085;
-        squareGroup.position.y = 0.1 + Math.sin(dt * 1.3) * 0.08;
-
-        const targetRotY = (isHover ? hMouseX * 0.55 : Math.sin(dt * 0.55) * 0.26);
-        const targetRotX = (isHover ? -hMouseY * 0.4 : Math.cos(dt * 0.45) * 0.18);
-        squareGroup.rotation.y += (targetRotY - squareGroup.rotation.y) * 0.06;
-        squareGroup.rotation.x += (targetRotX - squareGroup.rotation.x) * 0.06;
-        squareGroup.rotation.z = Math.sin(dt * 0.35) * 0.08;
-
-        // Move each of the 4 square quadrants separately and rotate slightly when parted
-        quadrants.forEach((q, idx) => {
-          const zShift = (idx % 2 === 0 ? 1 : -1) * sep * 0.42;
-          q.grp.position.x = q.bx + q.sx * sep;
-          q.grp.position.y = q.by + q.sy * sep;
-          q.grp.position.z = zShift;
-          q.grp.rotation.z = q.rz * Math.min(1.5, sep * 0.8);
-          q.grp.rotation.x = q.sy * Math.min(0.6, sep * 0.35);
-          q.grp.rotation.y = q.sx * Math.min(0.6, sep * 0.35);
+        flocks.forEach((f) => {
+          f.g.position.z -= f.v * dt;
+          f.g.position.x += Math.sin(t * 0.3 + f.ph) * dt * 0.6;
+          f.g.position.y = f.y0 + Math.sin(t * 0.8 + f.ph) * 0.5;
+          if (f.g.position.z < -125) f.g.position.z = 14;
+          f.bs.forEach((o) => {
+            const a = Math.sin(t * o.f + o.ph) * 0.65;
+            o.r.rotation.z = a;
+            o.l.rotation.z = -a;
+            o.b.position.y += Math.sin(t * 1.7 + o.ph) * 0.002;
+          });
         });
 
-        // Inner core glow spins faster when square parts open
-        coreMesh.rotation.y = dt * (0.9 + sep);
-        coreMesh.rotation.x = dt * 0.6;
-        coreGlow.rotation.y = -dt * 1.1;
-        coreGlow.scale.setScalar(0.75 + Math.min(0.65, sep * 0.45));
-        outerFrame.rotation.z = -dt * 0.25;
-
-        hRenderer.render(hScene, hCam);
-        requestAnimationFrame(animateHero3D);
-      }
-      animateHero3D();
+        R.render(S, C);
+        requestAnimationFrame(loop);
+      })();
     } catch (err) {
-      console.warn('Hero 3D fallback:', err);
+      console.warn('Emerald Dusk WebGL fallback:', err);
     }
-  }
-
-  // True 3D Multi-Layer Hero Tilt & Card Specular Tracking
-  const heroPanel = document.getElementById('heroPanel');
-  const shardSvg = document.querySelector('.shard-x-svg');
-  if (heroPanel) {
-    heroPanel.addEventListener('mousemove', (e) => {
-      const rect = heroPanel.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width;
-      const ny = (e.clientY - rect.top) / rect.height;
-      const rx = (ny - 0.5) * -7;
-      const ry = (nx - 0.5) * 9;
-      heroPanel.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-      heroPanel.style.setProperty('--mx', `${nx * 100}%`);
-      heroPanel.style.setProperty('--my', `${ny * 100}%`);
-      if (shardSvg) {
-        shardSvg.style.transform = `translateZ(14px) translate(${(nx - 0.5) * -18}px, ${(ny - 0.5) * -14}px) scale(1.03)`;
-      }
-    });
-    heroPanel.addEventListener('mouseleave', () => {
-      heroPanel.style.transform = 'rotateX(0deg) rotateY(0deg)';
-      if (shardSvg) shardSvg.style.transform = 'translateZ(14px) translate(0, 0) scale(1)';
-    });
   }
 
   // 3D Tilt for Hanging Portrait Frame & Stat/Honor Cards
@@ -967,14 +1000,19 @@
     }
   });
 
-  // Active Navbar highlight & 3D Scroll Depth Motion across sections
+  // Active Navbar highlight & gentle 3D scroll tilt on compact cards only
   const sections = document.querySelectorAll('section[id]');
-  const scroll3DBlocks = document.querySelectorAll('.section-block, .about-card, .acc-item, .certs-panel, .contact-stack');
+  const scroll3DBlocks = document.querySelectorAll('.about-card, .acc-item, .contact-stack');
   const navLinks = document.querySelectorAll('.nav-link');
 
   function updateScroll3D() {
     const vh = window.innerHeight || 900;
     const centerY = vh * 0.52;
+
+    if (scrollVeilEl) {
+      const veilAlpha = Math.min(0.76, Math.max(0, (window.scrollY - vh * 0.25) / (vh * 0.85)) * 0.76);
+      scrollVeilEl.style.opacity = veilAlpha.toFixed(3);
+    }
 
     sections.forEach(sec => {
       if (window.scrollY >= sec.offsetTop - 160) {
@@ -987,19 +1025,20 @@
 
     scroll3DBlocks.forEach(el => {
       const rect = el.getBoundingClientRect();
-      // Compute normalized offset from viewport center (-1 above, 0 centered, +1 below)
+      if (rect.height > vh * 0.9) {
+        el.style.transform = '';
+        return;
+      }
       const elCenter = rect.top + rect.height * 0.5;
       const dist = (elCenter - centerY) / vh;
-      const clamped = Math.max(-1.2, Math.min(1.2, dist));
+      const clamped = Math.max(-1.0, Math.min(1.0, dist));
 
-      // Keep centered sections completely flat & crisp (deadzone ±0.28)
       if (Math.abs(clamped) < 0.28) {
-        el.style.transform = 'perspective(1400px) rotateX(0deg) translateZ(0px) scale(1)';
+        el.style.transform = 'perspective(1400px) rotateX(0deg) scale(1)';
       } else {
-        const tilt = (clamped - Math.sign(clamped) * 0.28) * -8.5;
-        const depth = Math.abs(clamped - Math.sign(clamped) * 0.28) * -45;
-        const sc = Math.max(0.94, 1 - Math.abs(clamped - Math.sign(clamped) * 0.28) * 0.05);
-        el.style.transform = `perspective(1400px) rotateX(${tilt.toFixed(2)}deg) translateZ(${depth.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+        const tilt = (clamped - Math.sign(clamped) * 0.28) * -6.0;
+        const sc = Math.max(0.95, 1 - Math.abs(clamped - Math.sign(clamped) * 0.28) * 0.04);
+        el.style.transform = `perspective(1400px) rotateX(${tilt.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
       }
     });
   }
