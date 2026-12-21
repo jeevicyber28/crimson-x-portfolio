@@ -884,11 +884,13 @@ void main(){vec2 c=gl_PointCoord-.5;float cs=cos(vR),sn=sin(vR);c=vec2(c.x*cs-c.
   });
 
   const toast = document.getElementById('toast');
+  let toastTimer = null;
   function showToast(msg) {
     if (!toast) return;
     toast.textContent = msg;
     toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 2600);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
   }
 
   async function copyTextWithFallback(text) {
@@ -902,16 +904,22 @@ void main(){vec2 c=gl_PointCoord-.5;float cs=cos(vR),sn=sin(vR);c=vec2(c.x*cs-c.
     ta.style.position = 'fixed';
     ta.style.opacity = '0';
     document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(ta);
+    let ok = false;
+    try {
+      ta.select();
+      ok = document.execCommand('copy');
+    } finally {
+      document.body.removeChild(ta);
+    }
     if (!ok) throw new Error('Clipboard copy failed');
   }
 
   document.querySelectorAll('.quick-copy-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      copyTextWithFallback(btn.dataset.copy)
-        .then(() => showToast(`Copied: ${btn.dataset.copy}`))
+      const value = btn.dataset.copy;
+      if (!value) return;
+      copyTextWithFallback(value)
+        .then(() => showToast(`Copied: ${value}`))
         .catch(() => showToast('Copy unavailable in this browser context'));
     });
   });
@@ -920,9 +928,16 @@ void main(){vec2 c=gl_PointCoord-.5;float cs=cos(vR),sn=sin(vR);c=vec2(c.x*cs-c.
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('cName').value.trim();
-      const email = document.getElementById('cEmail').value.trim();
-      const msg = document.getElementById('cMsg').value.trim();
+      const nameEl = document.getElementById('cName');
+      const emailEl = document.getElementById('cEmail');
+      const msgEl = document.getElementById('cMsg');
+      const name = nameEl ? nameEl.value.trim() : '';
+      const email = emailEl ? emailEl.value.trim() : '';
+      const msg = msgEl ? msgEl.value.trim() : '';
+      if (!name || !email || !msg) {
+        showToast('Please complete all fields before sending.');
+        return;
+      }
       const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
       const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
       showToast('Opening your email client...');
